@@ -1,0 +1,61 @@
+package ru.sdevo09.studyhub_backend.repository;
+
+import lombok.AllArgsConstructor;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Repository;
+import ru.sdevo09.studyhub_backend.model.User;
+
+import java.util.List;
+import java.util.Optional;
+
+@AllArgsConstructor
+@Repository
+public class UserRepository {
+    private final JdbcClient jdbcClient;
+    private final PasswordEncoder passwordEncoder;
+    private static final String SQL_FIND_BY_LOGIN = """
+            select *
+            from users
+            where login = ?
+            """;
+    private static final String SQL_FIND_BY_ID= """
+            select *
+            from users
+            where id = ?
+            """;
+    private static final String SQL_SAVE_USER = """
+            insert into users
+            values (?, ?, ?, ?, ?, ?, ?::user_role)
+            """;
+    private static final String SQL_FIND_USERS = """
+            select *
+            from users
+            """;
+    private static final String SQL_CHANGE_PASSWORD = """
+            update users
+            set password = ?
+            where id = ?
+            """;
+
+    public Optional<User> findByLogin(String login) {
+        return jdbcClient.sql(SQL_FIND_BY_LOGIN).param(login).query(User.class).optional();
+    }
+    public Optional<User> findById(int id) {
+        return jdbcClient.sql(SQL_FIND_BY_ID).param(id).query(User.class).optional();
+    }
+    public void saveUser(User user) {
+        String encodedPass = passwordEncoder.encode(user.getPassword());
+        jdbcClient.sql(SQL_SAVE_USER).param(user.getId()).param(user.getLogin()).param(encodedPass)
+                .param(user.getName()).param(user.getSurname()).param(user.getMiddleName())
+                .param(user.getRole().toString())
+                .update();
+    }
+    public List<User> findUsers() {
+        return jdbcClient.sql(SQL_FIND_USERS).query(User.class).list();
+    }
+    public void changePassword(long id, String password) {
+        String encodedPass = passwordEncoder.encode(password);
+        jdbcClient.sql(SQL_CHANGE_PASSWORD).param(encodedPass).param(id).update();
+    }
+}

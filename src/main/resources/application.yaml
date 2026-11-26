@@ -1,3 +1,22 @@
 spring:
   application:
-    name: studyhub-backend
+    name: studyhub
+  datasource:
+    url: jdbc:postgresql://localhost:5432/studyhub
+    username: postgres
+    password: password
+server:
+  servlet:
+    session:
+      cookie:
+        same-site: lax
+        name: session
+      timeout: 15m
+#springdoc:
+  #api-docs:
+  #path: /api-docs
+  #swagger-ui:
+    #url: /v3/api-docs
+logging:
+  level:
+    com.pistophone.studyhub_backend: DEBUG

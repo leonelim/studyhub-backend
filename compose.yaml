@@ -1,0 +1,15 @@
+services:
+  backend:
+    build:
+      context: ./
+    ports: [
+      8080:8080
+    ]
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/studyhub
+  db:
+    image: postgres:latest
+    environment:
+      POSTGRES_DB: studyhub
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
