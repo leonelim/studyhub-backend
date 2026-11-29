@@ -5,6 +5,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import ru.sdevo09.studyhub_backend.config.UserDetailsImpl;
+import ru.sdevo09.studyhub_backend.dto.ScheduleEntryDto;
+import ru.sdevo09.studyhub_backend.dto.ScheduleEntryPreviewDto;
+import ru.sdevo09.studyhub_backend.mapper.ScheduleMapper;
 import ru.sdevo09.studyhub_backend.model.ScheduleEntry;
 import ru.sdevo09.studyhub_backend.model.User;
 import ru.sdevo09.studyhub_backend.repository.ScheduleRepository;
@@ -23,9 +26,9 @@ public class ScheduleController {
     private StudentRepository studentRepository;
 
     @GetMapping
-    ResponseEntity<List<ScheduleEntry>> getEntries(@AuthenticationPrincipal UserDetailsImpl userDetails,
-                                                   @RequestParam LocalDate from,
-                                                   @RequestParam LocalDate to) {
+    ResponseEntity<List<ScheduleEntryDto>> getEntries(@AuthenticationPrincipal UserDetailsImpl userDetails,
+                                                      @RequestParam LocalDate from,
+                                                      @RequestParam LocalDate to) {
         User user = userRepository.findById(userDetails.getId()).get();
         if (user.getRole() == User.Role.STUDENT) {
             int groupId = studentRepository.findGroupIdById(user.getId());
@@ -33,8 +36,21 @@ public class ScheduleController {
         }
         return ResponseEntity.badRequest().build();
     }
+    @GetMapping("/preview")
+    ResponseEntity<List<ScheduleEntryPreviewDto>> getPreviews(@AuthenticationPrincipal UserDetailsImpl userDetails,
+                                                              @RequestParam LocalDate from,
+                                                              @RequestParam LocalDate to) {
+        User user = userRepository.findById(userDetails.getId()).get();
+        if (user.getRole() == User.Role.STUDENT) {
+            int groupId = studentRepository.findGroupIdById(user.getId());
+            var res = scheduleRepository.findPreviewEntriesBetween(groupId, from, to);
+            return ResponseEntity.ok(res);
+
+        }
+        return ResponseEntity.badRequest().build();
+    }
     @GetMapping("/{groupId}")
-    ResponseEntity<List<ScheduleEntry>> getEntriesForGroup(@AuthenticationPrincipal UserDetailsImpl userDetails,
+    ResponseEntity<List<ScheduleEntryDto>> getEntriesForGroup(@AuthenticationPrincipal UserDetailsImpl userDetails,
                                                            @PathVariable int groupId,
                                                            @RequestParam LocalDate from,
                                                            @RequestParam LocalDate to) {

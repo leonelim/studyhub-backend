@@ -29,10 +29,6 @@ public class UserController implements UserDoc {
                 .orElseThrow(NotFoundException::new);
     }
 
-    @GetMapping("/users")
-    public List<UserDto> getUsers() {
-        return userRepository.findUsers().stream().map(user -> dtoMapper.toDto(user)).toList();
-    }
     @PostMapping("/picture")
     public ResponseEntity<Void> changeProfilePicture(@AuthenticationPrincipal UserDetailsImpl userDetails,
             @RequestParam MultipartFile file) {

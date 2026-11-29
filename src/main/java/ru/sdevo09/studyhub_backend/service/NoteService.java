@@ -6,15 +6,19 @@ import ru.sdevo09.studyhub_backend.model.Note;
 import ru.sdevo09.studyhub_backend.repository.NoteRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 @AllArgsConstructor
 @Service
 public class NoteService {
     private NoteRepository noteRepository;
-    public List<Note> getAllPreviews(int id) {
-        return noteRepository.findNotesByUserId(id);
+    public List<Note> getAllPreviews(int userId) {
+        return noteRepository.findByUserId(userId);
     }
-    public void saveNote(Note note) {
-        noteRepository.saveNote(note);
+    public Optional<Note> getNote(int id) {
+        return noteRepository.findById(id);
+    }
+    public void saveNote(int userId, Note note) {
+        noteRepository.saveNote(userId, note);
     }
 }

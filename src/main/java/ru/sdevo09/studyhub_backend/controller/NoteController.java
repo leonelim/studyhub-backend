@@ -22,14 +22,21 @@ public class NoteController {
     private DomainMapper domainMapper;
 
     @GetMapping
-    ResponseEntity<List<NotePreviewDto>> getAll(@AuthenticationPrincipal
+    ResponseEntity<List<NotePreviewDto>> getPreviews(@AuthenticationPrincipal
                                          UserDetailsImpl userDetails) {
         return ResponseEntity.ok(noteService.getAllPreviews(userDetails.getId()).stream().map(dtoMapper::toPreviewDto).toList());
+    }
+    @GetMapping("/{id}")
+    ResponseEntity<NoteDto> getNote(@AuthenticationPrincipal
+                                                     UserDetailsImpl userDetails,
+                                                     @PathVariable int id) {
+        var res = noteService.getNote(id).map(note -> dtoMapper.toDto(note));
+        return res.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
     @PostMapping
     public ResponseEntity<Void> createNote(@AuthenticationPrincipal UserDetailsImpl userDetails,
                                            @RequestBody NoteDto noteDto) {
-        noteService.saveNote(domainMapper.toDomain(noteDto));
+        noteService.saveNote(userDetails.getId(), domainMapper.toDomain(noteDto));
         return ResponseEntity.ok().build();
     }
 }

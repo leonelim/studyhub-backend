@@ -20,11 +20,4 @@ public interface UserDoc {
             })
     })
     UserDto getUser(@AuthenticationPrincipal UserDetailsImpl user);
-    @Operation(summary = "get all users")
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Found the users", content = {
-                    @Content(mediaType = "application/json", array = @ArraySchema( schema = @Schema(implementation = UserDto.class))),
-            })
-    })
-    List<UserDto> getUsers();
 }

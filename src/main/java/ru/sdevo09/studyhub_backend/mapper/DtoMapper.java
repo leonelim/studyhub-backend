@@ -10,7 +10,7 @@ import ru.sdevo09.studyhub_backend.model.User;
 @Component
 public class DtoMapper {
     public NoteDto toDto(Note note) {
-        return new NoteDto(note.getTitle(), note.getContent(),
+        return new NoteDto(note.getId(), note.getTitle(), note.getContent(),
                 note.getEmoji(), note.getPriority(), note.getLessonId());
     }
     public NotePreviewDto toPreviewDto(Note note) {

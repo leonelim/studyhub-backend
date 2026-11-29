@@ -3,6 +3,8 @@ package ru.sdevo09.studyhub_backend.repository;
 import lombok.AllArgsConstructor;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
+import ru.sdevo09.studyhub_backend.dto.ScheduleEntryDto;
+import ru.sdevo09.studyhub_backend.dto.ScheduleEntryPreviewDto;
 import ru.sdevo09.studyhub_backend.model.ScheduleEntry;
 
 import java.time.LocalDate;
@@ -12,28 +14,25 @@ import java.util.List;
 @AllArgsConstructor
 public class ScheduleRepository {
     private JdbcClient jdbcClient;
-    private static final String SQL_ENTRIES_FOR_ONE_DAY = """
-            select *
-            from schedule_entries
-            where group_id = ? and date = ?
-            """;
-    private static final String SQL_ENTRIES_FOR_ONE_WEEK = """
-            select *
-            from schedule_entries
-            where group_id = ? and date between :date and :date::date + '1 week'::interval
-            """;
     private static final String SQL_ENTRIES_BETWEEN = """
-            select *
-            from schedule_entries
+            select se.id, group_id as groupId, subject_id as subjectId, teacher_id as teacherId,
+                start_time as start, end_time as "end", type as lessonType, room, subgroup, date,
+                u.name, u.surname, u.middle_name as middleName, s.name as subject
+            from schedule_entries se
+            join subjects s on se.subject_id = s.id
+            join users u on u.id = se.teacher_id
             where group_id = ? and date between ? and ?
             """;
-    public List<ScheduleEntry> findEntriesForOneDay(int groupId, LocalDate date) {
-        return jdbcClient.sql(SQL_ENTRIES_FOR_ONE_DAY).params(groupId, date).query(ScheduleEntry.class).list();
+    private static final String SQL_ENTRIES_BETWEEN_PREVIEW = """
+            select se.id, s.name as subject, start_time as start, end_time as "end", date
+            from schedule_entries se
+            join subjects s on se.subject_id = s.id
+            where group_id = ? and date between ? and ?
+            """;
+    public List<ScheduleEntryDto> findEntriesBetween(int groupId, LocalDate from, LocalDate to) {
+        return jdbcClient.sql(SQL_ENTRIES_BETWEEN).params(groupId, from, to).query(ScheduleEntryDto.class).list();
     }
-    public List<ScheduleEntry> findEntriesForOneWeek(int groupId, LocalDate date) {
-        return jdbcClient.sql(SQL_ENTRIES_FOR_ONE_WEEK).params(groupId, date).query(ScheduleEntry.class).list();
-    }
-    public List<ScheduleEntry> findEntriesBetween(int groupId, LocalDate from, LocalDate to) {
-        return jdbcClient.sql(SQL_ENTRIES_FOR_ONE_WEEK).params(groupId, from, to).query(ScheduleEntry.class).list();
+    public List<ScheduleEntryPreviewDto> findPreviewEntriesBetween(int groupId, LocalDate from, LocalDate to) {
+        return jdbcClient.sql(SQL_ENTRIES_BETWEEN_PREVIEW).params(groupId, from, to).query(ScheduleEntryPreviewDto.class).list();
     }
 }

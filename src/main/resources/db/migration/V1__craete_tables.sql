@@ -42,6 +42,7 @@ create table schedule_entries(
 create table notes (
     id serial primary key,
     user_id int references users(id),
+    title varchar,
     content varchar,
     emoji varchar(4),
     priority note_priority,
@@ -62,4 +63,5 @@ insert into schedule_entries values (default, 1, 1, 1, '10:20', '12:05',
 'LESSON', '1-488', null, '2022-02-24');
 insert into schedule_entries values (default, 1, 1, 1, '10:20', '12:05',
 'LESSON', '1-488', null, '2026-11-29');
+insert into notes values (default, 2, 'Заметка', 'Песков заявил, что Путин открыт к контактам по урегулированию с Европой', '😭', 'LOW', null);
 commit;
