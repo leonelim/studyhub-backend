@@ -21,4 +21,7 @@ public class NoteService {
     public void saveNote(int userId, Note note) {
         noteRepository.saveNote(userId, note);
     }
+    public void pinNote(int noteId, int lessonId) {
+        noteRepository.pinNote(noteId, lessonId);
+    }
 }
