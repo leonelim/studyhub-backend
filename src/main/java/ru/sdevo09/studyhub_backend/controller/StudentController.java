@@ -18,14 +18,12 @@ import java.util.List;
 @RestController
 public class StudentController {
     private NoteRepository noteRepository;
-    @PostMapping("/notes")
-    public ResponseEntity<Void> createNote(@AuthenticationPrincipal UserDetailsImpl userDetails,
-            @RequestBody NoteDto noteDto) {
-        noteRepository.saveNotes(userDetails.getId(), noteDto.content());
-        return ResponseEntity.ok().build();
-    }
+    /*
     @GetMapping("/notes")
     public ResponseEntity<List<Note>> getNotes(@AuthenticationPrincipal UserDetailsImpl userDetails) {
         return ResponseEntity.ok().body(noteRepository.getNotesForUser(userDetails.getId()));
     }
+
+     */
+
 }

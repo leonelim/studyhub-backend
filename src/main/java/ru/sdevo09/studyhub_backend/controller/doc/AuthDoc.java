@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import ru.sdevo09.studyhub_backend.config.UserDetailsImpl;
 import ru.sdevo09.studyhub_backend.dto.CreateUserDto;
 import ru.sdevo09.studyhub_backend.dto.LoginDto;
+import ru.sdevo09.studyhub_backend.dto.SessionDto;
 import ru.sdevo09.studyhub_backend.dto.UserDto;
 
 @Tag(name = "Authentication")
@@ -21,8 +22,8 @@ public interface AuthDoc {
             @ApiResponse(responseCode = "200", description = "Login success"),
             @ApiResponse(responseCode = "401", description = "Login fail")
     })
-    ResponseEntity<Void> login(@RequestBody @Valid LoginDto loginDto,
-                               HttpServletRequest request);
+    ResponseEntity<SessionDto> login(@RequestBody @Valid LoginDto loginDto,
+                                     HttpServletRequest request);
 
     ResponseEntity<?> createUser(@RequestBody UserDto userDto);
 

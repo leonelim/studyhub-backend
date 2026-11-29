@@ -1,5 +1,6 @@
 begin;
 CREATE TYPE user_role AS ENUM ('STUDENT', 'TEACHER', 'ADMIN');
+CREATE TYPE lesson_type AS ENUM ('LESSON', 'PRACTICE', 'LABORATORY', 'EXAM');
 create table users (
     id serial primary key,
     email varchar(255),
@@ -9,13 +10,51 @@ create table users (
     middle_name varchar(255),
     role user_role
 );
+create table groups (
+    id serial primary key,
+    name varchar(30)
+);
+create table students (
+    id int primary key references users(id),
+    group_id int references groups(id)
+);
+create table teachers (
+    id int primary key references users(id)
+);
 create table notes (
     id serial primary key,
     user_id int references users(id),
-    content varchar(255)
+    content varchar
+);
+create table subjects (
+    id serial primary key,
+    name varchar(50)
+);
+create table schedule_entries(
+    id serial primary key,
+    group_id int references groups(id),
+    subject_id int references subjects(id),
+    teacher_id int references teachers(id),
+    start_time time,
+    end_time time,
+    type lesson_type,
+    room varchar(30),
+    subgroup int,
+    date date
 );
 insert into users
 values (default, 'admin@gmail.com',
 '$argon2id$v=19$m=16384,t=2,p=1$bkxndU5tZUYwMEZ0dHBYag$MjBn4tch+plpcJ8hZMzyyaJ0Nr3jgJwgodJL26VmQjU',
-'', '', '', 'ADMIN');
+'', '', '', 'ADMIN'),
+(default, 'student@gmail.com',
+'$argon2id$v=19$m=16384,t=2,p=1$bkxndU5tZUYwMEZ0dHBYag$MjBn4tch+plpcJ8hZMzyyaJ0Nr3jgJwgodJL26VmQjU',
+'Виктор', 'Резнов', 'Николаевич', 'STUDENT');
+insert into subjects values (default, 'Основы первого канала');
+insert into groups values (default, 'БПО09и-24-01');
+insert into students values (2, 1);
+insert into teachers values (1);
+insert into schedule_entries values (default, 1, 1, 1, '10:20', '12:05',
+'LESSON', '1-488', null, '2022-02-24');
+insert into schedule_entries values (default, 1, 1, 1, '10:20', '12:05',
+'LESSON', '1-488', null, '2026-11-29');
 commit;

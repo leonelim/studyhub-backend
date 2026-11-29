@@ -8,6 +8,7 @@ services:
     ]
     environment:
       - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/studyhub
+      - RUSTFS_ENDPOINT=http://rustfs:9000
   db:
     image: postgres:latest
     environment:
