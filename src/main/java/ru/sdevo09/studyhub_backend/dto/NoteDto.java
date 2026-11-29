@@ -1,7 +1,5 @@
 package ru.sdevo09.studyhub_backend.dto;
 
-public record NoteDto(String content, Priority priority) {
-    public enum Priority {
-        LOW, MEDIUM, HIGH
-    }
-}
+import ru.sdevo09.studyhub_backend.model.Note;
+
+public record NoteDto(String content, Note.Priority priority) {}

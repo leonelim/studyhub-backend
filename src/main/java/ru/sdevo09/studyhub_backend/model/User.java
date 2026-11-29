@@ -10,12 +10,12 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 public class User {
-    private int id;
-    private String login;
+    private Integer id;
+    private String email;
+    private String password;
     private String name;
     private String surname;
     private String middleName;
-    private String password;
     private Role role;
     public enum Role {
         STUDENT, TEACHER, GROUP_LEADER, ADMIN

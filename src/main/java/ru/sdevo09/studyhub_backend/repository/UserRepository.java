@@ -14,13 +14,18 @@ import java.util.Optional;
 public class UserRepository {
     private final JdbcClient jdbcClient;
     private final PasswordEncoder passwordEncoder;
-    private static final String SQL_FIND_BY_LOGIN = """
-            select *
+    private static final String SQL_FIND_BY_EMAIL_SECURITY = """
+            select id, email, password, name, surname, middle_name as middleName, role
             from users
-            where login = ?
+            where email = ?
+            """;
+    private static final String SQL_FIND_BY_EMAIL = """
+            select id, email, name, surname, middle_name as middleName, role
+            from users
+            where email = ?
             """;
     private static final String SQL_FIND_BY_ID= """
-            select *
+            select id, email, name, surname, middle_name as middleName, role
             from users
             where id = ?
             """;
@@ -38,15 +43,18 @@ public class UserRepository {
             where id = ?
             """;
 
-    public Optional<User> findByLogin(String login) {
-        return jdbcClient.sql(SQL_FIND_BY_LOGIN).param(login).query(User.class).optional();
+    public Optional<User> findByEmailSecurity(String email) {
+        return jdbcClient.sql(SQL_FIND_BY_EMAIL_SECURITY).param(email).query(User.class).optional();
+    }
+    public Optional<User> findByEmail(String email) {
+        return jdbcClient.sql(SQL_FIND_BY_EMAIL).param(email).query(User.class).optional();
     }
     public Optional<User> findById(int id) {
         return jdbcClient.sql(SQL_FIND_BY_ID).param(id).query(User.class).optional();
     }
     public void saveUser(User user) {
         String encodedPass = passwordEncoder.encode(user.getPassword());
-        jdbcClient.sql(SQL_SAVE_USER).param(user.getId()).param(user.getLogin()).param(encodedPass)
+        jdbcClient.sql(SQL_SAVE_USER).param(user.getId()).param(user.getEmail()).param(encodedPass)
                 .param(user.getName()).param(user.getSurname()).param(user.getMiddleName())
                 .param(user.getRole().toString())
                 .update();

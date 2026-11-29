@@ -1,7 +1,13 @@
 package ru.sdevo09.studyhub_backend.dto;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import ru.sdevo09.studyhub_backend.model.User;
 
-public record CreateUserDto(int id, String login, String password, String name, String surname, String middleName,
-                            User.Role role) {
-}
+public record CreateUserDto(@Email @NotBlank String email,
+                            @Size(min = 8) String password,
+                            @Size(max = 50) String name,
+                            @Size(max = 50) String surname,
+                            @Size(max = 50) String middleName,
+                            User.Role role) {}

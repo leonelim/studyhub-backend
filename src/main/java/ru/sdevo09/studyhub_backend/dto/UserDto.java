@@ -1,4 +1,16 @@
 package ru.sdevo09.studyhub_backend.dto;
 
-public record UserDto(int id, String login) {
-}
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import ru.sdevo09.studyhub_backend.model.User;
+
+public record UserDto(Integer id,
+                      @Email
+                      @NotBlank
+                      String email,
+                      @Size(min = 8) String password,
+                      @Size(max = 50) String name,
+                      @Size(max = 50) String surname,
+                      @Size(max = 50) String middleName,
+                      User.Role role) {}

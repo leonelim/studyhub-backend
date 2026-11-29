@@ -5,9 +5,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
 public class StudyhubBackendApplication {
-
 	static void main(String[] args) {
 		SpringApplication.run(StudyhubBackendApplication.class, args);
 	}
-
 }

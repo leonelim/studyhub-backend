@@ -2,7 +2,7 @@ begin;
 CREATE TYPE user_role AS ENUM ('STUDENT', 'TEACHER', 'ADMIN');
 create table users (
     id serial primary key,
-    login varchar(255),
+    email varchar(255),
     password varchar(255),
     name varchar(255),
     surname varchar(255),
@@ -15,7 +15,7 @@ create table notes (
     content varchar(255)
 );
 insert into users
-values (default, 'admin',
-'$argon2id$v=19$m=16,t=2,p=1$OGdTRGRTM2U4TEJraGk4Sg$ObHLVb4YlOcB6fTKzH0IDg',
+values (default, 'admin@gmail.com',
+'$argon2id$v=19$m=16384,t=2,p=1$bkxndU5tZUYwMEZ0dHBYag$MjBn4tch+plpcJ8hZMzyyaJ0Nr3jgJwgodJL26VmQjU',
 '', '', '', 'ADMIN');
 commit;

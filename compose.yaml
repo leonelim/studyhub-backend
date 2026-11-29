@@ -2,6 +2,7 @@ services:
   backend:
     build:
       context: ./
+      dockerfile: Dockerfile.copy
     ports: [
       8080:8080
     ]
@@ -13,3 +14,23 @@ services:
       POSTGRES_DB: studyhub
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: password
+  rustfs:
+    image: rustfs/rustfs:latest
+    container_name: rustfs
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - rustfs-data:/data
+    environment:
+      RUSTFS_ACCESS_KEY: "12345678"
+      RUSTFS_SECRET_KEY: "12345678"
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ADDRESS: ":9001"
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_OBS_LOGGER_LEVEL: "error"
+    command: [ "/data" ]
+
+volumes:
+  rustfs-data:

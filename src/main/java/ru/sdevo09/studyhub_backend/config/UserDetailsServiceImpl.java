@@ -18,9 +18,9 @@ public class UserDetailsServiceImpl implements UserDetailsService {
     private UserRepository userRepository;
     @Override
     @NullMarked
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        User user = userRepository.findByLogin(username).orElseThrow(() -> new UsernameNotFoundException("Username not found"));
-        var userDetails = new UserDetailsImpl(user.getId(), user.getLogin(), user.getPassword());
+    public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
+        User user = userRepository.findByEmailSecurity(email).orElseThrow(() -> new UsernameNotFoundException("User not found"));
+        var userDetails = new UserDetailsImpl(user.getId(), user.getEmail(), user.getPassword());
         if (user.getRole() == User.Role.ADMIN) {
             SimpleGrantedAuthority authority = new SimpleGrantedAuthority("ROLE_ADMIN");
             userDetails.setAuthorities(List.of(authority));

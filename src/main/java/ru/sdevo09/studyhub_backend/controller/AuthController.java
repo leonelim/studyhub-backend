@@ -1,14 +1,10 @@
 package ru.sdevo09.studyhub_backend.controller;
 
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
-import lombok.extern.java.Log;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,8 +19,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import ru.sdevo09.studyhub_backend.config.UserDetailsImpl;
-import ru.sdevo09.studyhub_backend.dto.CreateUserDto;
+import ru.sdevo09.studyhub_backend.controller.doc.AuthDoc;
 import ru.sdevo09.studyhub_backend.dto.LoginDto;
+import ru.sdevo09.studyhub_backend.dto.UserDto;
+import ru.sdevo09.studyhub_backend.mapper.DomainMapper;
 import ru.sdevo09.studyhub_backend.model.User;
 import ru.sdevo09.studyhub_backend.repository.UserRepository;
 
@@ -32,19 +30,15 @@ import ru.sdevo09.studyhub_backend.repository.UserRepository;
 @AllArgsConstructor
 @RestController
 @Tag(name = "Authentication")
-public class AuthController {
+public class AuthController implements AuthDoc {
     private AuthenticationManager authenticationManager;
     private UserRepository userRepository;
+    private DomainMapper domainMapper;
 
-    @Operation(summary = "Log in using id and password")
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Login success"),
-            @ApiResponse(responseCode = "401", description = "Login fail")
-    })
     @PostMapping("/login")
     public ResponseEntity<Void> login(@RequestBody @Valid LoginDto loginDto,
                                       HttpServletRequest request) {
-        Authentication authentication = UsernamePasswordAuthenticationToken.unauthenticated(loginDto.login(), loginDto.password());
+        Authentication authentication = UsernamePasswordAuthenticationToken.unauthenticated(loginDto.email(), loginDto.password());
         Authentication response = authenticationManager.authenticate(authentication);
         log.debug(response.toString());
         if (response.isAuthenticated()) {
@@ -60,10 +54,8 @@ public class AuthController {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED.value()).build();
     }
     @PostMapping("/create-user")
-    public ResponseEntity<?> createUser(@RequestBody CreateUserDto createUserDto) {
-        User user = new User(createUserDto.id(), createUserDto.login(), createUserDto.password(),
-                createUserDto.name(), createUserDto.surname(), createUserDto.middleName(), createUserDto.role());
-        log.info(createUserDto.toString());
+    public ResponseEntity<?> createUser(@RequestBody @Valid UserDto userDto) {
+        User user = domainMapper.toDomain(userDto);
         userRepository.saveUser(user);
         return ResponseEntity.ok().build();
     }

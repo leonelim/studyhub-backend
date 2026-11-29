@@ -42,7 +42,15 @@ dependencies {
 
 	// Source: https://mvnrepository.com/artifact/org.bouncycastle/bcpkix-jdk18on
 	implementation("org.bouncycastle:bcpkix-jdk18on:1.87")
+
+	implementation("org.springframework.boot:spring-boot-starter-mail")
+	testImplementation("org.springframework.boot:spring-boot-starter-mail-test")
+	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+
+	// Source: https://mvnrepository.com/artifact/software.amazon.awssdk/s3
+	implementation("software.amazon.awssdk:s3:2.59.10")
 }
+
 
 tasks.withType<Test> {
 	useJUnitPlatform()

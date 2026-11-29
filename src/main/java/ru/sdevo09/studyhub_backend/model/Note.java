@@ -13,4 +13,8 @@ public class Note {
     private int id;
     private int userId;
     private String content;
+    private Priority priority;
+    public enum Priority {
+        LOW, MEDIUM, HIGH
+    }
 }
