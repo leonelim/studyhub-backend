@@ -11,7 +11,10 @@ import java.util.List;
 @Service
 public class NoteService {
     private NoteRepository noteRepository;
-    public List<Note> getAll(int id) {
-        return noteRepository.getNotesForUser(id);
+    public List<Note> getAllPreviews(int id) {
+        return noteRepository.findNotesByUserId(id);
+    }
+    public void saveNote(Note note) {
+        noteRepository.saveNote(note);
     }
 }

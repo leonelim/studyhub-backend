@@ -10,10 +10,13 @@ import lombok.Setter;
 @Setter
 @Getter
 public class Note {
-    private int id;
-    private int userId;
+    private Integer id;
+    private Integer userId;
+    private String title;
     private String content;
+    private String emoji;
     private Priority priority;
+    private Integer lessonId;
     public enum Priority {
         LOW, MEDIUM, HIGH
     }

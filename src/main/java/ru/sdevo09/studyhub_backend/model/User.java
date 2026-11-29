@@ -5,6 +5,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.net.URI;
+
 @Getter
 @Setter
 @AllArgsConstructor
@@ -17,6 +19,7 @@ public class User {
     private String surname;
     private String middleName;
     private Role role;
+    private String picture;
     public enum Role {
         STUDENT, TEACHER, GROUP_LEADER, ADMIN
     }

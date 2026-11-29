@@ -15,17 +15,19 @@ public class UserRepository {
     private final JdbcClient jdbcClient;
     private final PasswordEncoder passwordEncoder;
     private static final String SQL_FIND_BY_EMAIL_SECURITY = """
-            select id, email, password, name, surname, middle_name as middleName, role
+            select id, email, password, role
             from users
             where email = ?
             """;
     private static final String SQL_FIND_BY_EMAIL = """
-            select id, email, name, surname, middle_name as middleName, role
+            select id, email, name, surname, middle_name as middleName,
+                role, profile_picture as profilePicture
             from users
             where email = ?
             """;
     private static final String SQL_FIND_BY_ID= """
-            select id, email, name, surname, middle_name as middleName, role
+            select id, email, name, surname, middle_name as middleName,
+                role, profile_picture as profilePicture
             from users
             where id = ?
             """;
@@ -33,16 +35,20 @@ public class UserRepository {
             insert into users
             values (?, ?, ?, ?, ?, ?, ?::user_role)
             """;
-    private static final String SQL_FIND_USERS = """
-            select *
-            from users
-            """;
     private static final String SQL_CHANGE_PASSWORD = """
             update users
             set password = ?
             where id = ?
             """;
+    private static final String SQL_SAVE_PROFILE_PICTURE_URL = """
+            update users
+            set profile_picture = ?
+            where id = ?
+            """;
 
+    public void saveProfilePictureUrl(int id, String url) {
+        jdbcClient.sql(SQL_SAVE_PROFILE_PICTURE_URL).params(url, id).update();
+    }
     public Optional<User> findByEmailSecurity(String email) {
         return jdbcClient.sql(SQL_FIND_BY_EMAIL_SECURITY).param(email).query(User.class).optional();
     }
@@ -58,9 +64,6 @@ public class UserRepository {
                 .param(user.getName()).param(user.getSurname()).param(user.getMiddleName())
                 .param(user.getRole().toString())
                 .update();
-    }
-    public List<User> findUsers() {
-        return jdbcClient.sql(SQL_FIND_USERS).query(User.class).list();
     }
     public void changePassword(long id, String password) {
         String encodedPass = passwordEncoder.encode(password);

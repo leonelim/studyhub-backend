@@ -13,4 +13,5 @@ public record UserDto(Integer id,
                       @Size(max = 50) String name,
                       @Size(max = 50) String surname,
                       @Size(max = 50) String middleName,
-                      User.Role role) {}
+                      User.Role role,
+                      String profilePicture) {}

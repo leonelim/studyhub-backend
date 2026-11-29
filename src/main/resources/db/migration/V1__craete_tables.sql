@@ -1,6 +1,7 @@
 begin;
 CREATE TYPE user_role AS ENUM ('STUDENT', 'TEACHER', 'ADMIN');
 CREATE TYPE lesson_type AS ENUM ('LESSON', 'PRACTICE', 'LABORATORY', 'EXAM');
+CREATE TYPE note_priority AS ENUM ('LOW', 'MEDIUM', 'HIGH');
 create table users (
     id serial primary key,
     email varchar(255),
@@ -8,7 +9,8 @@ create table users (
     name varchar(255),
     surname varchar(255),
     middle_name varchar(255),
-    role user_role
+    role user_role,
+    profile_picture varchar(255)
 );
 create table groups (
     id serial primary key,
@@ -20,11 +22,6 @@ create table students (
 );
 create table teachers (
     id int primary key references users(id)
-);
-create table notes (
-    id serial primary key,
-    user_id int references users(id),
-    content varchar
 );
 create table subjects (
     id serial primary key,
@@ -41,6 +38,14 @@ create table schedule_entries(
     room varchar(30),
     subgroup int,
     date date
+);
+create table notes (
+    id serial primary key,
+    user_id int references users(id),
+    content varchar,
+    emoji varchar(4),
+    priority note_priority,
+    lesson_id int references schedule_entries(id)
 );
 insert into users
 values (default, 'admin@gmail.com',

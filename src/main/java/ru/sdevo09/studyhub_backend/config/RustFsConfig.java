@@ -23,10 +23,10 @@ public class RustFsConfig {
     public S3Client s3Client() {
         return S3Client.builder()
                 .endpointOverride(URI.create(endpoint))
-                .region(Region.US_EAST_1)  // RustFS не проверяет регион, любое значение
+                .region(Region.US_EAST_1)
                 .credentialsProvider(StaticCredentialsProvider.create(
                         AwsBasicCredentials.create(accessKey, secretKey)))
-                .forcePathStyle(true)       // Обязательно, иначе будет ошибка 301
+                .forcePathStyle(true)
                 .build();
     }
 }

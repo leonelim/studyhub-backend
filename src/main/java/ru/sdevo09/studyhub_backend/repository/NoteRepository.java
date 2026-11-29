@@ -13,20 +13,21 @@ import java.util.List;
 public class NoteRepository {
     private final JdbcClient jdbcClient;
     private final PasswordEncoder passwordEncoder;
-    private static final String SAVE_NOTE = """
+    private static final String SQL_SAVE_NOTE= """
             insert into notes
             values
-            (default, ?, ?)
+            (default, ?, ?, ?, ?)
             """;
-    private static final String GET_NOTES_BY_USER_ID = """
-            select id, user_id as "userId", content
+    private static final String SQL_FIND_BY_USER_ID= """
+            select id, user_id as "userId", left(content, 20)
             from notes
             where user_id = ?
             """;
-    public List<Note> getNotesForUser(int userId) {
-        return jdbcClient.sql(GET_NOTES_BY_USER_ID).param(userId).query(Note.class).list();
+    public List<Note> findNotesByUserId(int userId) {
+        return jdbcClient.sql(SQL_FIND_BY_USER_ID).param(userId).query(Note.class).list();
     }
-    public void saveNotes(int userId, String content) {
-        jdbcClient.sql(SAVE_NOTE).params(userId, content).update();
+    public void saveNote(Note note) {
+        jdbcClient.sql(SQL_SAVE_NOTE).params(note.getUserId(), note.getContent(),
+                note.getEmoji(), note.getPriority()).update();
     }
 }

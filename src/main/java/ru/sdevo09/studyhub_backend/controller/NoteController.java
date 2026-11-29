@@ -3,14 +3,12 @@ package ru.sdevo09.studyhub_backend.controller;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import ru.sdevo09.studyhub_backend.config.UserDetailsImpl;
 import ru.sdevo09.studyhub_backend.dto.NoteDto;
+import ru.sdevo09.studyhub_backend.dto.NotePreviewDto;
+import ru.sdevo09.studyhub_backend.mapper.DomainMapper;
 import ru.sdevo09.studyhub_backend.mapper.DtoMapper;
-import ru.sdevo09.studyhub_backend.repository.NoteRepository;
 import ru.sdevo09.studyhub_backend.service.NoteService;
 
 import java.util.List;
@@ -20,16 +18,18 @@ import java.util.List;
 @AllArgsConstructor
 public class NoteController {
     private NoteService noteService;
-    private NoteRepository noteRepository;
     private DtoMapper dtoMapper;
+    private DomainMapper domainMapper;
+
     @GetMapping
-    ResponseEntity<List<NoteDto>> getAll(@AuthenticationPrincipal
-    UserDetailsImpl userDetails) {
-        return ResponseEntity.ok(noteService.getAll(userDetails.getId()).stream().map(dtoMapper::toDto).toList());
+    ResponseEntity<List<NotePreviewDto>> getAll(@AuthenticationPrincipal
+                                         UserDetailsImpl userDetails) {
+        return ResponseEntity.ok(noteService.getAllPreviews(userDetails.getId()).stream().map(dtoMapper::toPreviewDto).toList());
     }
+    @PostMapping
     public ResponseEntity<Void> createNote(@AuthenticationPrincipal UserDetailsImpl userDetails,
                                            @RequestBody NoteDto noteDto) {
-        noteRepository.saveNotes(userDetails.getId(), noteDto.content());
+        noteService.saveNote(domainMapper.toDomain(noteDto));
         return ResponseEntity.ok().build();
     }
 }
