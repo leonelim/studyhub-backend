@@ -39,10 +39,10 @@ public class NoteController {
         noteService.saveNote(userDetails.getId(), domainMapper.toDomain(noteDto));
         return ResponseEntity.ok().build();
     }
-    @PutMapping("/{id}/pin")
-    public ResponseEntity<Void> createNote(@AuthenticationPrincipal UserDetailsImpl userDetails,
+    @PatchMapping("/{id}")
+    public ResponseEntity<Void> pinNote(@AuthenticationPrincipal UserDetailsImpl userDetails,
                                            @PathVariable int id,
-                                           @RequestParam int lessonId) {
+                                           @RequestParam Integer lessonId) {
         noteService.pinNote(id, lessonId);
         return ResponseEntity.ok().build();
     }

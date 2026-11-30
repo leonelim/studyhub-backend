@@ -13,8 +13,6 @@ import ru.sdevo09.studyhub_backend.mapper.DtoMapper;
 import ru.sdevo09.studyhub_backend.repository.UserRepository;
 import ru.sdevo09.studyhub_backend.service.ImageStorageService;
 
-import java.util.List;
-
 @AllArgsConstructor
 @RestController
 @RequestMapping("/users")
