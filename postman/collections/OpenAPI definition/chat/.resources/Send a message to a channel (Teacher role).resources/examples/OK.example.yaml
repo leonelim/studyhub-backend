@@ -8,11 +8,11 @@ request:
     type: json
     content: |-
       {
-        "id": 830,
-        "channelId": 7479,
-        "priority": "HIGH",
+        "id": 5719,
+        "channelId": 2279,
+        "priority": "LOW",
         "text": "string",
-        "sentTime": "1989-06-11T19:19:11.162Z"
+        "sentTime": "1994-05-22T05:45:34.639Z"
       }
 response:
   statusCode: 200

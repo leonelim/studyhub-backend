@@ -16,13 +16,13 @@ response:
     type: json
     content: |-
       {
-        "email": "QZpQcaye7ZOc@NdiymAEF.oln",
-        "id": 6846,
+        "email": "1zv-7@pNVrw.ubq",
+        "id": 6572,
         "password": "stringstring",
         "name": "string",
         "surname": "string",
-        "middleName": "string",
-        "role": "TEACHER",
+        "middleName": "str",
+        "role": "STUDENT",
         "profilePicture": "string"
       }
     $type: |-

@@ -1,11 +1,11 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/notes/:id?lessonId=7073"
+  url: "{{baseUrl}}/notes/:id?lessonId=48"
   method: PATCH
   queryParams:
-    lessonId: "7073"
+    lessonId: "48"
   pathVariables:
-    id: "7073"
+    id: "48"
   body:
     type: text
     content: ""

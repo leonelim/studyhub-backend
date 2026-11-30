@@ -7,8 +7,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 import ru.sdevo09.studyhub_backend.config.UserDetailsImpl;
+import ru.sdevo09.studyhub_backend.dto.ChannelDto;
 import ru.sdevo09.studyhub_backend.dto.MessageDto;
-import ru.sdevo09.studyhub_backend.model.Message;
 
 import java.util.List;
 
@@ -22,4 +22,6 @@ public interface ChatDoc {
     @Operation(summary = "Get all messages for a chat")
     List<MessageDto> getMessages(@AuthenticationPrincipal UserDetailsImpl userDetails,
                                  @PathVariable int channelId);
+    @Operation(summary = "Get channels")
+    List<ChannelDto> getChannels(@AuthenticationPrincipal UserDetailsImpl userDetails);
 }

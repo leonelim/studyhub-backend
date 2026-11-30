@@ -6,7 +6,7 @@ headers:
   Accept: "*/*"
 pathVariables:
   - key: id
-    value: "7073"
+    value: "48"
     disabled: false
     description: ""
     $type: |-

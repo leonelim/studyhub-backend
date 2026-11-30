@@ -5,6 +5,8 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
+import ru.sdevo09.studyhub_backend.dto.ChannelDto;
+import ru.sdevo09.studyhub_backend.model.Channel;
 import ru.sdevo09.studyhub_backend.model.Message;
 
 import java.time.LocalDateTime;
@@ -18,6 +20,14 @@ public class MessageRepository {
         select id, channel_id as channelId, priority, text, sent_time as sentTime
         from messages
         where channel_id = ?
+        """;
+    private static final String SQL_FIND_CHANNELS = """
+        select c.id, left(m.text, 20) as lastMessage, u.name, u.surname, u.middle_name as middleName, s.name as subject, c.title
+        from channels c
+        left join messages m on m.id = c.last_message_id
+        join users u on u.id = c.teacher_id
+        join subjects s on s.id = c.subject_id
+        where group_id = ?
         """;
     private static final String SQL_SAVE = """
         insert into messages values
@@ -35,5 +45,8 @@ public class MessageRepository {
         KeyHolder keyHolder = new GeneratedKeyHolder();
         jdbcClient.sql(SQL_SAVE).params(message.channelId(), message.text(), LocalDateTime.now()).update(keyHolder, "id");
         jdbcClient.sql(SQL_SAVE2).params(keyHolder.getKey(), message.channelId()).update();
+    }
+    public List<ChannelDto> findChannels(int groupId) {
+        return jdbcClient.sql(SQL_FIND_CHANNELS).param(groupId).query(ChannelDto.class).list();
     }
 }

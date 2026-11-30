@@ -1,14 +1,14 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/schedule/:groupId?from=1957-04-26&to=1957-04-26"
+  url: "{{baseUrl}}/schedule/:groupId?from=2007-02-11&to=2007-02-11"
   method: GET
   headers:
     Accept: application/json
   queryParams:
-    from: 1957-04-26
-    to: 1957-04-26
+    from: 2007-02-11
+    to: 2007-02-11
   pathVariables:
-    groupId: "7073"
+    groupId: "48"
   body:
     type: text
     content: ""
@@ -21,11 +21,11 @@ response:
     type: json
     content: |-
       {
-        "id": 675,
+        "id": 2816,
         "subject": "string",
         "start": "string",
         "end": "string",
-        "date": "1983-04-15"
+        "date": "2001-11-18"
       }
     $type: |-
       {

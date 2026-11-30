@@ -10,6 +10,9 @@ localResources:
     - ../postman/specs/OpenAPI definition-3/index.json
     - ../postman/specs/OpenAPI definition-4/index.json
     - ../postman/specs/OpenAPI definition-5/index.json
+    - ../postman/specs/OpenAPI definition-6/index.json
+    - ../postman/specs/OpenAPI definition-7/index.json
+    - ../postman/specs/OpenAPI definition-8/index.json
 resourceNameMappings:
   specs:
     - ../postman/specs/OpenAPI definition/index.json: OpenAPI definition
@@ -18,6 +21,9 @@ resourceNameMappings:
     - ../postman/specs/OpenAPI definition-3/index.json: OpenAPI definition
     - ../postman/specs/OpenAPI definition-4/index.json: OpenAPI definition
     - ../postman/specs/OpenAPI definition-5/index.json: OpenAPI definition
+    - ../postman/specs/OpenAPI definition-6/index.json: OpenAPI definition
+    - ../postman/specs/OpenAPI definition-7/index.json: OpenAPI definition
+    - ../postman/specs/OpenAPI definition-8/index.json: OpenAPI definition
 
 # Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
 

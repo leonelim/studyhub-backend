@@ -34,8 +34,9 @@ create table channels (
     id serial primary key,
     teacher_id int references teachers(id),
     group_id int references groups(id),
+    subject_id int references subjects(id),
     last_message_id int,
-    name varchar(255)
+    title varchar(255)
 );
 create table messages (
     id serial primary key,
@@ -111,5 +112,5 @@ insert into schedule_entries values (default, 1, 1, 1, '10:20', '12:05',
 insert into schedule_entries values (default, 1, 1, 1, '10:20', '12:05',
 'LESSON', '1-488', null, '2026-11-29');
 insert into notes values (default, 2, 'Заметка', 'Песков заявил, что Путин открыт к контактам по урегулированию с Европой', '😭', 'STUDENT', null);
-insert into channels values (default, 1, 1, null, 'первый канал');
+insert into channels values (default, 1, 1, 1, null, 'первый канал');
 commit;

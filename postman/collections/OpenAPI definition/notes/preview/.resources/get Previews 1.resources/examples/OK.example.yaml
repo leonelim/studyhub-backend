@@ -20,7 +20,7 @@ response:
           "title": "string",
           "preview": "string",
           "emoji": "string",
-          "ownerRole": "GROUP_LEADER"
+          "ownerRole": "STUDENT"
         },
         {
           "title": "string",

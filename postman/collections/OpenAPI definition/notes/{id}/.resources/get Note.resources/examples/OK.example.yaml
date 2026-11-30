@@ -5,7 +5,7 @@ request:
   headers:
     Accept: "*/*"
   pathVariables:
-    id: "7073"
+    id: "48"
   body:
     type: text
     content: ""
@@ -18,12 +18,12 @@ response:
     type: text
     content: |-
       {
-        "id": 8129,
+        "id": 1866,
         "title": "string",
         "content": "string",
         "emoji": "string",
-        "ownerRole": "TEACHER",
-        "lesson_id": 1138
+        "ownerRole": "STUDENT",
+        "lesson_id": 3852
       }
     $type: |-
       {

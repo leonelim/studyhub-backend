@@ -5,7 +5,7 @@ request:
   headers:
     Accept: "*/*"
   pathVariables:
-    channelId: "7073"
+    channelId: "48"
   body:
     type: text
     content: ""
@@ -19,18 +19,18 @@ response:
     content: |-
       [
         {
-          "id": 7295,
-          "channelId": 2448,
-          "priority": "HIGH",
+          "id": 41,
+          "channelId": 8557,
+          "priority": "LOW",
           "text": "string",
-          "sentTime": "2024-12-29T19:24:51.067Z"
+          "sentTime": "1981-05-08T19:16:34.435Z"
         },
         {
-          "id": 5012,
-          "channelId": 2265,
-          "priority": "MEDIUM",
+          "id": 6712,
+          "channelId": 6328,
+          "priority": "HIGH",
           "text": "string",
-          "sentTime": "1960-10-11T17:24:53.019Z"
+          "sentTime": "1985-09-10T07:21:08.532Z"
         }
       ]
     $type: |-

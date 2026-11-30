@@ -1,10 +1,10 @@
 $kind: http-request
 description: ""
-url: "{{baseUrl}}/notes/:id?lessonId=7073"
+url: "{{baseUrl}}/notes/:id?lessonId=48"
 method: PATCH
 queryParams:
   - key: lessonId
-    value: "7073"
+    value: "48"
     disabled: false
     description: ""
     $type: |-
@@ -22,7 +22,7 @@ queryParams:
       }
 pathVariables:
   - key: id
-    value: "7073"
+    value: "48"
     disabled: false
     description: ""
     $type: |-
