@@ -1,0 +1,68 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/chat/:channelId"
+  method: GET
+  headers:
+    Accept: "*/*"
+  pathVariables:
+    channelId: "7073"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: "*/*"
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "id": 7295,
+          "channelId": 2448,
+          "priority": "HIGH",
+          "text": "string",
+          "sentTime": "2024-12-29T19:24:51.067Z"
+        },
+        {
+          "id": 5012,
+          "channelId": 2265,
+          "priority": "MEDIUM",
+          "text": "string",
+          "sentTime": "1960-10-11T17:24:53.019Z"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "channelId": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "LOW",
+                "MEDIUM",
+                "HIGH"
+              ]
+            },
+            "text": {
+              "type": "string"
+            },
+            "sentTime": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      }
+order: 1000

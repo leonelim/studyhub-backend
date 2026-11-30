@@ -22,15 +22,15 @@ public class UserController implements UserDoc {
     private DtoMapper dtoMapper;
 
     @GetMapping("/current")
-    public UserDto getUser(@AuthenticationPrincipal UserDetailsImpl user) {
-        return userRepository.findById(user.getId()).map(use -> dtoMapper.toDto(use))
-                .orElseThrow(NotFoundException::new);
+    public ResponseEntity<UserDto> getUser(@AuthenticationPrincipal UserDetailsImpl user) {
+        return ResponseEntity.ok(userRepository.findById(user.getId()).map(use -> dtoMapper.toDto(use))
+                .orElseThrow(NotFoundException::new));
     }
 
-    @PostMapping("/picture")
+    @PutMapping("/picture")
     public ResponseEntity<Void> changeProfilePicture(@AuthenticationPrincipal UserDetailsImpl userDetails,
             @RequestParam MultipartFile file) {
         imageStorageService.saveImage(userDetails.getId(), file);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.status(204).build();
     }
 }

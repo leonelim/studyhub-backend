@@ -1,6 +1,9 @@
 package ru.sdevo09.studyhub_backend.controller.doc;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -19,15 +22,21 @@ import ru.sdevo09.studyhub_backend.dto.UserDto;
 public interface AuthDoc {
     @Operation(summary = "Log in using email and password")
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Login success"),
-            @ApiResponse(responseCode = "401", description = "Login fail")
+            @ApiResponse(responseCode = "200", description = "Login success", content = {
+                    @Content(mediaType = "application/json", schema = @Schema(implementation = SessionDto.class)
+                    , examples = {@ExampleObject(name = "Student", value = "{\"email\": \"student@gmail.com\", \"password\": \"12345678\"}")}),
+            }),
+            @ApiResponse(responseCode = "401", description = "Login fail", content = @Content)
     })
     ResponseEntity<SessionDto> login(@RequestBody @Valid LoginDto loginDto,
                                      HttpServletRequest request);
 
+    /*
     ResponseEntity<?> createUser(@RequestBody UserDto userDto);
 
     ResponseEntity<?> changePassword(@RequestBody String password,
                                      @AuthenticationPrincipal UserDetailsImpl userDetails,
                                      HttpServletRequest request);
+
+     */
 }

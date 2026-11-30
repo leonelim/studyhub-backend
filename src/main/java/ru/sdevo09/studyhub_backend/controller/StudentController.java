@@ -14,16 +14,15 @@ import ru.sdevo09.studyhub_backend.repository.NoteRepository;
 
 import java.util.List;
 
+    /*
 @AllArgsConstructor
 @RestController
 public class StudentController {
     private NoteRepository noteRepository;
-    /*
     @GetMapping("/notes")
     public ResponseEntity<List<Note>> getNotes(@AuthenticationPrincipal UserDetailsImpl userDetails) {
         return ResponseEntity.ok().body(noteRepository.getNotesForUser(userDetails.getId()));
     }
 
-     */
-
 }
+     */

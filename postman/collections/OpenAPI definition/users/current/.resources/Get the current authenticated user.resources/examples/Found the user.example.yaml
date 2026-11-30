@@ -1,0 +1,78 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/users/current"
+  method: GET
+  headers:
+    Accept: application/json
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "email": "QZpQcaye7ZOc@NdiymAEF.oln",
+        "id": 6846,
+        "password": "stringstring",
+        "name": "string",
+        "surname": "string",
+        "middleName": "string",
+        "role": "TEACHER",
+        "profilePicture": "string"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "email": {
+            "type": "string",
+            "minLength": 1,
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 2147483647
+          },
+          "name": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 50
+          },
+          "surname": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 50
+          },
+          "middleName": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 50
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "STUDENT",
+              "TEACHER",
+              "GROUP_LEADER",
+              "ADMIN"
+            ]
+          },
+          "profilePicture": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email"
+        ]
+      }
+order: 1000

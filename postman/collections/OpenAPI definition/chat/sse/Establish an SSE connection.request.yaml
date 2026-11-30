@@ -1,0 +1,12 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/chat/sse"
+method: GET
+headers:
+  Accept: text/event-stream
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/Establish an SSE connection.resources/examples
+order: 1000

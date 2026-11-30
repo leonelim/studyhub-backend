@@ -1,0 +1,48 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/chat"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "id": 830,
+      "channelId": 7479,
+      "priority": "HIGH",
+      "text": "string",
+      "sentTime": "1989-06-11T19:19:11.162Z"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "channelId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "sentTime": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+settings: {}
+examples: ./.resources/Send a message to a channel (Teacher role).resources/examples
+order: 1000

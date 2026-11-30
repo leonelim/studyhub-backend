@@ -1,0 +1,59 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/notes/preview"
+  method: GET
+  headers:
+    Accept: "*/*"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: "*/*"
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "title": "string",
+          "preview": "string",
+          "emoji": "string",
+          "ownerRole": "GROUP_LEADER"
+        },
+        {
+          "title": "string",
+          "preview": "string",
+          "emoji": "string",
+          "ownerRole": "STUDENT"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "preview": {
+              "type": "string"
+            },
+            "emoji": {
+              "type": "string"
+            },
+            "ownerRole": {
+              "type": "string",
+              "enum": [
+                "STUDENT",
+                "TEACHER",
+                "GROUP_LEADER",
+                "ADMIN"
+              ]
+            }
+          }
+        }
+      }
+order: 1000

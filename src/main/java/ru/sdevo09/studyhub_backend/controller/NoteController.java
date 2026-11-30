@@ -21,7 +21,7 @@ public class NoteController {
     private DtoMapper dtoMapper;
     private DomainMapper domainMapper;
 
-    @GetMapping
+    @GetMapping("/preview")
     ResponseEntity<List<NotePreviewDto>> getPreviews(@AuthenticationPrincipal
                                          UserDetailsImpl userDetails) {
         return ResponseEntity.ok(noteService.getAllPreviews(userDetails.getId()).stream().map(dtoMapper::toPreviewDto).toList());

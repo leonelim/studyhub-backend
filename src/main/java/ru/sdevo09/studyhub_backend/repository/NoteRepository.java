@@ -18,23 +18,23 @@ public class NoteRepository {
     private static final String SQL_SAVE_NOTE= """
             insert into notes
             values
-            (default, ?, ?, ?, ?, ?::note_priority, ?)
+            (default, ?, ?, ?, ?, ?::user_role, ?)
             """;
     private static final String SQL_FIND_BY_USER_ID= """
             select title, left(content, 20) as content,
-                emoji, priority, lesson_id as lessonId
+                emoji, owner_role as ownerRole, lesson_id as lessonId
             from notes
             where user_id = ?
             """;
     private static final String SQL_FIND_BY_ID = """
             select id, user_id as "userId", title, content,
-                emoji, priority, lesson_id as lessonId
+                emoji, owner_role as ownerRole, lesson_id as lessonId
             from notes
             where id = ?
             """;
     private static final String SQL_FIND_BY_LESSON_ID = """
             select title, left(content, 20) as preview,
-                emoji, priority, lesson_id as lessonId
+                emoji, owner_role as ownerRole, lesson_id as lessonId
             from notes
             where lesson_id = ?
             """;
@@ -54,7 +54,7 @@ public class NoteRepository {
     }
     public void saveNote(int userId, Note note) {
         jdbcClient.sql(SQL_SAVE_NOTE).params(userId, note.getTitle(), note.getContent(),
-                note.getEmoji(), note.getPriority().toString(), note.getLessonId()).update();
+                note.getEmoji(), note.getOwnerRole().toString(), note.getLessonId()).update();
     }
     public void pinNote(int noteId, int lessonId) {
         jdbcClient.sql(SQL_PIN_NOTE).params(lessonId, noteId).update();

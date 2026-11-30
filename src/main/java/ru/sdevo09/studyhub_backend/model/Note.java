@@ -15,9 +15,6 @@ public class Note {
     private String title;
     private String content;
     private String emoji;
-    private Priority priority;
+    private User.Role ownerRole;
     private Integer lessonId;
-    public enum Priority {
-        LOW, MEDIUM, HIGH
-    }
 }

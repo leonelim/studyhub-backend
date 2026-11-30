@@ -11,18 +11,15 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
-import ru.sdevo09.studyhub_backend.config.UserDetailsImpl;
 import ru.sdevo09.studyhub_backend.controller.doc.AuthDoc;
 import ru.sdevo09.studyhub_backend.dto.LoginDto;
 import ru.sdevo09.studyhub_backend.dto.SessionDto;
-import ru.sdevo09.studyhub_backend.dto.UserDto;
 import ru.sdevo09.studyhub_backend.mapper.DomainMapper;
 import ru.sdevo09.studyhub_backend.model.User;
 import ru.sdevo09.studyhub_backend.repository.UserRepository;
@@ -32,7 +29,6 @@ import java.time.LocalDateTime;
 @Slf4j
 @AllArgsConstructor
 @RestController
-@Tag(name = "Authentication")
 public class AuthController implements AuthDoc {
     private AuthenticationManager authenticationManager;
     private UserRepository userRepository;
@@ -58,6 +54,7 @@ public class AuthController implements AuthDoc {
         }
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED.value()).build();
     }
+    /*
     @PostMapping("/create-user")
     public ResponseEntity<?> createUser(@RequestBody @Valid UserDto userDto) {
         User user = domainMapper.toDomain(userDto);
@@ -81,5 +78,6 @@ public class AuthController implements AuthDoc {
         );
         return ResponseEntity.ok().build();
     }
+     */
 
 }

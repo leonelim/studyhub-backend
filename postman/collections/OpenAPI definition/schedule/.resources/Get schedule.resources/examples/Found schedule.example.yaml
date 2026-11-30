@@ -1,0 +1,122 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/schedule?from=1957-04-26&to=1957-04-26"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    from: 1957-04-26
+    to: 1957-04-26
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 1108,
+        "subject": "string",
+        "start": "string",
+        "end": "string",
+        "name": "string",
+        "surname": "string",
+        "middleName": "string",
+        "lessonType": "PRACTICE",
+        "room": "string",
+        "subgroup": 3378,
+        "date": "2009-08-05",
+        "notes": [
+          {
+            "title": "string",
+            "preview": "string",
+            "emoji": "string",
+            "ownerRole": "STUDENT"
+          },
+          {
+            "title": "string",
+            "preview": "string",
+            "emoji": "string",
+            "ownerRole": "ADMIN"
+          }
+        ]
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "surname": {
+            "type": "string"
+          },
+          "middleName": {
+            "type": "string"
+          },
+          "lessonType": {
+            "type": "string",
+            "enum": [
+              "LESSON",
+              "PRACTICE",
+              "LABORATORY",
+              "EXAM"
+            ]
+          },
+          "room": {
+            "type": "string"
+          },
+          "subgroup": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "preview": {
+                  "type": "string"
+                },
+                "emoji": {
+                  "type": "string"
+                },
+                "ownerRole": {
+                  "type": "string",
+                  "enum": [
+                    "STUDENT",
+                    "TEACHER",
+                    "GROUP_LEADER",
+                    "ADMIN"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+order: 1000

@@ -5,7 +5,11 @@ import java.time.LocalDateTime;
 public record Message(
         int id,
         int channelId,
-        Note.Priority priority,
+        Priority priority,
         String text,
         LocalDateTime sentTime
-) {}
+) {
+    public enum Priority {
+        LOW, MEDIUM, HIGH
+    }
+}
