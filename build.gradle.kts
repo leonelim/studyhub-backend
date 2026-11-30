@@ -49,6 +49,9 @@ dependencies {
 
 	// Source: https://mvnrepository.com/artifact/software.amazon.awssdk/s3
 	implementation("software.amazon.awssdk:s3:2.59.10")
+
+	implementation("org.springframework.boot:spring-boot-starter-websocket")
+	testImplementation("org.springframework.boot:spring-boot-starter-websocket-test")
 }
 
 
