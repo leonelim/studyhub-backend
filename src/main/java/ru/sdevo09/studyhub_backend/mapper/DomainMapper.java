@@ -14,7 +14,7 @@ import ru.sdevo09.studyhub_backend.model.User;
 public class DomainMapper {
     public User toDomain(UserDto userDto) {
         return new User(null, userDto.email(), userDto.password(), userDto.name(),
-                userDto.surname(), userDto.middleName(), userDto.role(), userDto.profilePicture());
+                userDto.surname(), userDto.middleName(), userDto.role(), userDto.profilePicture(), userDto.course());
     }
     public Note toDomain(NoteDto noteDto) {
         return new Note(null, null, noteDto.title(), noteDto.content(),

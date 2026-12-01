@@ -21,19 +21,19 @@ public class UserRepository {
             """;
     private static final String SQL_FIND_BY_EMAIL = """
             select id, email, name, surname, middle_name as middleName,
-                role, profile_picture as profilePicture
+                role, profile_picture as profilePicture, course
             from users
             where email = ?
             """;
     private static final String SQL_FIND_BY_ID= """
             select id, email, name, surname, middle_name as middleName,
-                role, profile_picture as profilePicture
+                role, profile_picture as profilePicture, course
             from users
             where id = ?
             """;
     private static final String SQL_SAVE_USER = """
             insert into users
-            values (?, ?, ?, ?, ?, ?, ?::user_role)
+            values (?, ?, ?, ?, ?, ?, ?::user_role, course)
             """;
     private static final String SQL_CHANGE_PASSWORD = """
             update users

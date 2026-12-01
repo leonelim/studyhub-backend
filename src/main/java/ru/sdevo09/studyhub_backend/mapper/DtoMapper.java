@@ -14,13 +14,13 @@ public class DtoMapper {
                 note.getEmoji(), note.getOwnerRole(), note.getLessonId(), null);
     }
     public NotePreviewDto toPreviewDto(Note note) {
-        return new NotePreviewDto(note.getTitle(), note.getContent(),
+        return new NotePreviewDto(note.getId(), note.getTitle(), note.getContent(),
                 note.getEmoji(), note.getOwnerRole());
     }
     public UserDto toDto(User user) {
         return new UserDto(user.getId(), user.getEmail(), user.getPassword(),
                 user.getName(), user.getSurname(), user.getMiddleName(),
-                user.getRole(), user.getProfilePicture());
+                user.getRole(), user.getProfilePicture(), user.getCourse());
     }
     public MessageDto toDto(Message message) {
         return new MessageDto(message.id(), message.channelId(), message.priority(), message.text(), message.sentTime());

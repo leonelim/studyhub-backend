@@ -23,4 +23,5 @@ public class User {
     public enum Role {
         STUDENT, TEACHER, GROUP_LEADER, ADMIN
     }
+    private Integer course;
 }

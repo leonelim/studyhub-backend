@@ -10,7 +10,8 @@ create table users (
     surname varchar(255),
     middle_name varchar(255),
     role user_role,
-    profile_picture varchar(255)
+    profile_picture varchar(255),
+    course int
 );
 create table groups (
     id serial primary key,
@@ -105,13 +106,13 @@ create table notes (
 insert into users
 values (default, 'admin@gmail.com',
 '$argon2id$v=19$m=16384,t=2,p=1$bkxndU5tZUYwMEZ0dHBYag$MjBn4tch+plpcJ8hZMzyyaJ0Nr3jgJwgodJL26VmQjU',
-'', '', '', 'ADMIN'),
+'', '', '', 'ADMIN', null, null),
 (default, 'student@gmail.com',
 '$argon2id$v=19$m=16384,t=2,p=1$bkxndU5tZUYwMEZ0dHBYag$MjBn4tch+plpcJ8hZMzyyaJ0Nr3jgJwgodJL26VmQjU',
-'Виктор', 'Резнов', 'Николаевич', 'STUDENT'),
+'Виктор', 'Резнов', 'Николаевич', 'STUDENT', null, 2),
 (default, 'teacher@gmail.com',
 '$argon2id$v=19$m=16384,t=2,p=1$bkxndU5tZUYwMEZ0dHBYag$MjBn4tch+plpcJ8hZMzyyaJ0Nr3jgJwgodJL26VmQjU',
-'Рауль', 'Менендез', 'Владимирович', 'TEACHER');
+'Рауль', 'Менендез', 'Владимирович', 'TEACHER', null, null);
 insert into subjects values (default, 'Атмосферная физика');
 insert into subjects values (default, 'Основы первого канала');
 insert into subjects values (default, 'Математика');
@@ -121,15 +122,15 @@ insert into students values (2, 1);
 insert into teachers values (3);
 insert into schedule_entries values
 (default, 1, 1, 3, '10:20', '12:05',
-'LESSON', '1-488', null, '2022-02-24'),
-(default, 1, 2, 3, '10:20', '12:05',
-'LESSON', '1-488', null, '2026-11-29'),
-(default, 1, 3, 3, '10:20', '12:05',
-'LESSON', '1-488', null, '2030-11-29'),
-(default, 2, 1, 3, '10:20', '12:05',
-'LESSON', '1-488', null, '2026-11-29'),
-(default, 2, 2, 3, '10:20', '12:05',
-'LESSON', '1-488', null, '2030-11-29');
+'LESSON', '1-488', null, '2026-12-04'),
+(default, 1, 2, 3, '12:15', '13:50',
+'LESSON', '1-350', null, '2026-12-04'),
+(default, 1, 3, 3, '14:35', '16:10',
+'LESSON', '1-350', null, '2026-12-04'),
+(default, 1, 1, 3, '10:20', '12:05',
+'LESSON', '1-488', null, '2026-12-05'),
+(default, 1, 2, 3, '12:15', '13:50',
+'LESSON', '1-488', null, '2026-12-15');
 insert into note_topics values (default, 2, 'Важно!!!'), (default, 2, 'неважно');
 insert into notes values (default, 2, 'Заметка', 'Песков заявил, что Путин открыт к контактам по урегулированию с Европой', '😭', 'STUDENT', 1, null);
 insert into notes values (default, 2, 'Заметка2', 'Песков заявил, что Путин открыт к контактам по урегулированию с Европой', '😭', 'STUDENT', null, 1);

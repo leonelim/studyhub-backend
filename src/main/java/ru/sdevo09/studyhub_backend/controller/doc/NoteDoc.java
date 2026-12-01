@@ -32,7 +32,7 @@ public interface NoteDoc {
     @Operation(summary = "Get note by id")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Found note", content = {
-                    @Content(mediaType = "application/json", schema = @Schema(implementation = NoteDto.class)),
+                    @Content(mediaType = "application/json", schema = @Schema(implementation = NotePreviewDto.class)),
             })
     })
     ResponseEntity<NoteDto> getNote(@AuthenticationPrincipal

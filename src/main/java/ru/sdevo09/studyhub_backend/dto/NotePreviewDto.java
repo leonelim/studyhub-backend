@@ -5,6 +5,7 @@ import ru.sdevo09.studyhub_backend.model.User;
 
 @Schema
 public record NotePreviewDto(
+        Integer id,
         @Schema(example = "Повторить физику")
         String title,
         @Schema(example = "вшцфшоувупктшьшпк")

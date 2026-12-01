@@ -25,13 +25,13 @@ public class NoteRepository {
             (default, ?, ?, ?, ?, ?::user_role, ?, ?)
             """;
     private static final String SQL_FIND_BY_USER_ID= """
-            select title, left(content, 20) as content,
-                emoji, owner_role as ownerRole, lesson_id as lessonId
+            select id, title, left(content, 20) as content,
+                emoji, owner_role as ownerRole, lesson_id
             from notes
             where user_id = ?
             """;
     private static final String SQL_FIND_BY_USER_ID_AND_TOPIC_ID = """
-            select title, left(content, 20) as content,
+            select id, title, left(content, 20) as content,
                 emoji, owner_role as ownerRole, lesson_id as lessonId
             from notes
             where user_id = ? and topic_id = ?
@@ -43,7 +43,7 @@ public class NoteRepository {
             where id = ?
             """;
     private static final String SQL_FIND_BY_LESSON_ID = """
-            select title, left(content, 20) as preview,
+            select id, title, left(content, 20) as preview,
                 emoji, owner_role as ownerRole, lesson_id as lessonId
             from notes
             where lesson_id = ?
