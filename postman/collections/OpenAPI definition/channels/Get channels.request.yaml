@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/channels"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/Get channels.resources/examples
+order: 4000

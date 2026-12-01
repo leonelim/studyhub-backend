@@ -2,9 +2,6 @@ $kind: http-request
 description: Logout
 url: "{{baseUrl}}/logout"
 method: POST
-body:
-  type: text
-  content: ""
 settings: {}
 examples: ./.resources/Logout.resources/examples
 order: 1000

@@ -87,6 +87,11 @@ create table schedule_entries(
     subgroup int,
     date date
 );
+create table note_topics (
+    id serial primary key,
+    user_id int references users(id),
+    title varchar(255)
+);
 create table notes (
     id serial primary key,
     user_id int references users(id),
@@ -94,7 +99,8 @@ create table notes (
     content varchar,
     emoji varchar(16),
     owner_role user_role,
-    lesson_id int references schedule_entries(id)
+    lesson_id int references schedule_entries(id),
+    topic_id int references note_topics(id)
 );
 insert into users
 values (default, 'admin@gmail.com',
@@ -102,15 +108,34 @@ values (default, 'admin@gmail.com',
 '', '', '', 'ADMIN'),
 (default, 'student@gmail.com',
 '$argon2id$v=19$m=16384,t=2,p=1$bkxndU5tZUYwMEZ0dHBYag$MjBn4tch+plpcJ8hZMzyyaJ0Nr3jgJwgodJL26VmQjU',
-'Виктор', 'Резнов', 'Николаевич', 'STUDENT');
+'Виктор', 'Резнов', 'Николаевич', 'STUDENT'),
+(default, 'teacher@gmail.com',
+'$argon2id$v=19$m=16384,t=2,p=1$bkxndU5tZUYwMEZ0dHBYag$MjBn4tch+plpcJ8hZMzyyaJ0Nr3jgJwgodJL26VmQjU',
+'Рауль', 'Менендез', 'Владимирович', 'TEACHER');
+insert into subjects values (default, 'Атмосферная физика');
 insert into subjects values (default, 'Основы первого канала');
+insert into subjects values (default, 'Математика');
 insert into groups values (default, 'БПО09и-24-01');
+insert into groups values (default, 'БПО09-24-02');
 insert into students values (2, 1);
-insert into teachers values (1);
-insert into schedule_entries values (default, 1, 1, 1, '10:20', '12:05',
-'LESSON', '1-488', null, '2022-02-24');
-insert into schedule_entries values (default, 1, 1, 1, '10:20', '12:05',
-'LESSON', '1-488', null, '2026-11-29');
-insert into notes values (default, 2, 'Заметка', 'Песков заявил, что Путин открыт к контактам по урегулированию с Европой', '😭', 'STUDENT', null);
-insert into channels values (default, 1, 1, 1, null, 'первый канал');
+insert into teachers values (3);
+insert into schedule_entries values
+(default, 1, 1, 3, '10:20', '12:05',
+'LESSON', '1-488', null, '2022-02-24'),
+(default, 1, 2, 3, '10:20', '12:05',
+'LESSON', '1-488', null, '2026-11-29'),
+(default, 1, 3, 3, '10:20', '12:05',
+'LESSON', '1-488', null, '2030-11-29'),
+(default, 2, 1, 3, '10:20', '12:05',
+'LESSON', '1-488', null, '2026-11-29'),
+(default, 2, 2, 3, '10:20', '12:05',
+'LESSON', '1-488', null, '2030-11-29');
+insert into note_topics values (default, 2, 'Важно!!!'), (default, 2, 'неважно');
+insert into notes values (default, 2, 'Заметка', 'Песков заявил, что Путин открыт к контактам по урегулированию с Европой', '😭', 'STUDENT', 1, null);
+insert into notes values (default, 2, 'Заметка2', 'Песков заявил, что Путин открыт к контактам по урегулированию с Европой', '😭', 'STUDENT', null, 1);
+insert into notes values (default, 2, 'Заметка3', 'Песков заявил, что Путин открыт к контактам по урегулированию с Европой', '😭', 'STUDENT', null, 2);
+insert into channels values (default, 3, 1, 1, null, 'первый канал');
+insert into messages values (default, 1, 'LOW', 'всем привет', '2026-12-01 16:15:00.508294+05');
+insert into messages values (default, 1, 'MEDIUM', 'всем пока', '2026-12-01 16:15:00.508294+05');
+insert into channels values (default, 3, 1, 1, 1, 'второй канал');
 commit;

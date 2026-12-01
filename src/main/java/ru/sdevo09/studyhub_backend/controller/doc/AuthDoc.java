@@ -24,7 +24,10 @@ public interface AuthDoc {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Login success", content = {
                     @Content(mediaType = "application/json", schema = @Schema(implementation = SessionDto.class)
-                    , examples = {@ExampleObject(name = "Student", value = "{\"email\": \"student@gmail.com\", \"password\": \"12345678\"}")}),
+                    , examples = {@ExampleObject(name = "Student", value = "{\n" +
+                            "    \"userId\": 2,\n" +
+                            "    \"expiresAt\": \"2026-12-02T15:38:28.156461645\"\n" +
+                            "}")}),
             }),
             @ApiResponse(responseCode = "401", description = "Login fail", content = @Content)
     })

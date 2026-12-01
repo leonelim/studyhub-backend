@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/notes"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Атмосферная физика",
+      "content": "повторить вфцвфцв",
+      "emoji": "🦊",
+      "topicDto": {
+        "id": 1
+      }
+    }
+settings: {}
+order: 3000

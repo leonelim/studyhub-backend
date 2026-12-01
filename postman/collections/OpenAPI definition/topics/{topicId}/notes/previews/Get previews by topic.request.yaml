@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/topics/:topicId/notes/previews"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  topicId: "8508"
+settings: {}
+examples: ./.resources/Get previews by topic.resources/examples
+order: 1000

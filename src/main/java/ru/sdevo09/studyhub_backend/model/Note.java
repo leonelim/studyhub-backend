@@ -17,4 +17,5 @@ public class Note {
     private String emoji;
     private User.Role ownerRole;
     private Integer lessonId;
+    private Integer topicId;
 }

@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/notes/previews"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/Get user's note previews.resources/examples
+order: 1000

@@ -1,0 +1,25 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/users/me"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "email": "tcymj8CK@LtROnRHPVA.ifnv",
+        "id": 6834,
+        "password": "stringstring",
+        "name": "string",
+        "surname": "string",
+        "middleName": "string",
+        "role": "TEACHER",
+        "profilePicture": "string"
+      }
+order: 1000

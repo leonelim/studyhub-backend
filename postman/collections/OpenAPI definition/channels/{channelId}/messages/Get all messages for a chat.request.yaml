@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/channels/:channelId/messages"
+method: GET
+headers:
+  Accept: "*/*"
+pathVariables:
+  channelId: "8508"
+settings: {}
+examples: ./.resources/Get all messages for a chat.resources/examples
+order: 1000

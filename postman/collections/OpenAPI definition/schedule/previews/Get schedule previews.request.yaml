@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/schedule/previews?from=1960-12-04&to=1960-12-04"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  from: 1960-12-04
+  to: 1960-12-04
+settings: {}
+examples: ./.resources/Get schedule previews.resources/examples
+order: 1000

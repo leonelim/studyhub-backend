@@ -21,21 +21,7 @@ response:
     type: json
     content: |-
       {
-        "email": "student@gmail.com",
-        "password": "12345678"
-      }
-    $type: |-
-      {
-        "type": "object",
-        "properties": {
-          "userId": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "expiresAt": {
-            "type": "string",
-            "format": "date-time"
-          }
-        }
+        "userId": 2,
+        "expiresAt": "2026-12-02T15:38:28.156461645"
       }
 order: 1000

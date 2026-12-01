@@ -1,5 +1,4 @@
 $kind: http-request
-description: ""
 url: "{{baseUrl}}/users/picture"
 method: PUT
 headers:
@@ -9,20 +8,6 @@ body:
   content: |-
     {
       "file": "string"
-    }
-  $type: |-
-    {
-      "type": "object",
-      "properties": {
-        "file": {
-          "type": "string",
-          "description": "File",
-          "format": "binary"
-        }
-      },
-      "required": [
-        "file"
-      ]
     }
 settings: {}
 examples: ./.resources/Change the profile picture of the user.resources/examples

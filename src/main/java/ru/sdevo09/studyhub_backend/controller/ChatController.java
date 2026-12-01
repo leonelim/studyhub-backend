@@ -12,17 +12,14 @@ import ru.sdevo09.studyhub_backend.dto.MessageDto;
 import ru.sdevo09.studyhub_backend.dto.MessageNotificationDto;
 import ru.sdevo09.studyhub_backend.mapper.DomainMapper;
 import ru.sdevo09.studyhub_backend.mapper.DtoMapper;
-import ru.sdevo09.studyhub_backend.model.Message;
 import ru.sdevo09.studyhub_backend.repository.MessageRepository;
 import ru.sdevo09.studyhub_backend.repository.StudentRepository;
-import ru.sdevo09.studyhub_backend.repository.UserRepository;
 import ru.sdevo09.studyhub_backend.service.SseService;
-import ru.sdevo09.studyhub_backend.service.UserService;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/chat")
+@RequestMapping("/channels")
 @AllArgsConstructor
 public class ChatController implements ChatDoc {
     private SseService sseService;
@@ -36,16 +33,16 @@ public class ChatController implements ChatDoc {
         return sseService.subscribe();
     }
 
-    @PostMapping()
+    @PostMapping("/messages")
     public void sendMessage(@AuthenticationPrincipal UserDetailsImpl userDetails,
                             @RequestBody MessageDto messageDto) {
         var message = domainMapper.toDomain(messageDto);
-        messageRepository.save(message);
+        int id = messageRepository.save(message);
         sseService.sendEventToAll("messageReceived",
-                new MessageNotificationDto(message.channelId()));
+                new MessageNotificationDto(id, message.channelId()));
     }
 
-    @GetMapping("/{channelId}")
+    @GetMapping("/{channelId}/messages")
     public List<MessageDto> getMessages(@AuthenticationPrincipal UserDetailsImpl userDetails,
                                         @PathVariable int channelId) {
         return messageRepository.findByChannelId(channelId).stream().map(dtoMapper::toDto).toList();
@@ -56,5 +53,18 @@ public class ChatController implements ChatDoc {
         int id = userDetails.getId();
         int groupId = studentRepository.findGroupIdById(id);
         return messageRepository.findChannels(groupId);
+    }
+
+    @GetMapping("/{channelId}")
+    public ChannelDto getChannel(@AuthenticationPrincipal UserDetailsImpl userDetails,
+                                 @PathVariable int channelId) {
+        int id = userDetails.getId();
+        return messageRepository.findChannel(channelId).get();
+    }
+
+    @GetMapping("/messages/{id}")
+    public MessageDto getMessage(@AuthenticationPrincipal UserDetailsImpl userDetails,
+                                 @PathVariable int id) {
+        return dtoMapper.toDto(messageRepository.findById(id).get());
     }
 }

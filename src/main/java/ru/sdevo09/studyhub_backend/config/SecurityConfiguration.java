@@ -67,7 +67,7 @@ public class SecurityConfiguration {
         //corsConfiguration.addAllowedOrigin("http://localhost:5173");
         corsConfiguration.addAllowedOriginPattern("/**");
         corsConfiguration.addAllowedHeader("Content-Type");
-        corsConfiguration.setAllowedMethods(List.of("GET", "POST"));
+        corsConfiguration.setAllowedMethods(List.of("GET", "POST", "PATCH", "PUT"));
         corsConfiguration.setAllowCredentials(true);
         UrlBasedCorsConfigurationSource configurationSource = new UrlBasedCorsConfigurationSource();
         configurationSource.registerCorsConfiguration("/**", corsConfiguration);

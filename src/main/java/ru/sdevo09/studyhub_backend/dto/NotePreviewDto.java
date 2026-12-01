@@ -1,5 +1,17 @@
 package ru.sdevo09.studyhub_backend.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import ru.sdevo09.studyhub_backend.model.User;
 
-public record NotePreviewDto(String title, String preview, String emoji, User.Role ownerRole) {}
+@Schema
+public record NotePreviewDto(
+        @Schema(example = "Повторить физику")
+        String title,
+        @Schema(example = "вшцфшоувупктшьшпк")
+        String preview,
+        @Schema(example = "🦊")
+        String emoji,
+        @Schema(example = "null")
+        User.Role ownerRole
+) {}
+

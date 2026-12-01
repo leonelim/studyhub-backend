@@ -19,7 +19,7 @@ public class User {
     private String surname;
     private String middleName;
     private Role role;
-    private String picture;
+    private String profilePicture;
     public enum Role {
         STUDENT, TEACHER, GROUP_LEADER, ADMIN
     }

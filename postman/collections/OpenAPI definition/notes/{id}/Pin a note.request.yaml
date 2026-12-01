@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}/notes/:id?lessonId=8508"
+method: PATCH
+queryParams:
+  lessonId: "8508"
+pathVariables:
+  id: "8508"
+settings: {}
+order: 2000

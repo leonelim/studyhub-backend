@@ -21,7 +21,7 @@ public class UserController implements UserDoc {
     private ImageStorageService imageStorageService;
     private DtoMapper dtoMapper;
 
-    @GetMapping("/current")
+    @GetMapping("/me")
     public ResponseEntity<UserDto> getUser(@AuthenticationPrincipal UserDetailsImpl user) {
         return ResponseEntity.ok(userRepository.findById(user.getId()).map(use -> dtoMapper.toDto(use))
                 .orElseThrow(NotFoundException::new));

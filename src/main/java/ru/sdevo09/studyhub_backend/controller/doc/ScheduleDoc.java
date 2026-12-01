@@ -1,6 +1,7 @@
 package ru.sdevo09.studyhub_backend.controller.doc;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -23,7 +24,7 @@ public interface ScheduleDoc {
     @Operation(summary = "Get schedule")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Found schedule", content = {
-                    @Content(mediaType = "application/json", schema = @Schema(implementation = ScheduleEntryDto.class)),
+                    @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = ScheduleEntryDto.class))),
             })
     })
     ResponseEntity<List<ScheduleEntryDto>> getEntries(@AuthenticationPrincipal UserDetailsImpl userDetails,
@@ -32,7 +33,7 @@ public interface ScheduleDoc {
     @Operation(summary = "Get schedule previews")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Found schedule", content = {
-                    @Content(mediaType = "application/json", schema = @Schema(implementation = ScheduleEntryPreviewDto.class)),
+                    @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = ScheduleEntryPreviewDto.class))),
             })
     })
     ResponseEntity<List<ScheduleEntryPreviewDto>> getPreviews(@AuthenticationPrincipal UserDetailsImpl userDetails,
@@ -41,7 +42,7 @@ public interface ScheduleDoc {
     @Operation(summary = "Get schedule previews for another group")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Found schedule", content = {
-                    @Content(mediaType = "application/json", schema = @Schema(implementation = ScheduleEntryPreviewDto.class)),
+                    @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = ScheduleEntryDto.class)))
             })
     })
     ResponseEntity<List<ScheduleEntryDto>> getEntriesForGroup(@AuthenticationPrincipal UserDetailsImpl userDetails,

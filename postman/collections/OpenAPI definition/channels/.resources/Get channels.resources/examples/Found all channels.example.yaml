@@ -1,0 +1,35 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/channels"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 8887,
+          "title": "string",
+          "lastMessage": "string",
+          "name": "string",
+          "surname": "string",
+          "middleName": "string",
+          "subject": "string"
+        },
+        {
+          "id": 8565,
+          "title": "string",
+          "lastMessage": "string",
+          "name": "string",
+          "surname": "string",
+          "middleName": "string",
+          "subject": "string"
+        }
+      ]
+order: 1000

@@ -37,7 +37,7 @@ public class ScheduleController implements ScheduleDoc {
         }
         return ResponseEntity.badRequest().build();
     }
-    @GetMapping("/preview")
+    @GetMapping("/previews")
     public ResponseEntity<List<ScheduleEntryPreviewDto>> getPreviews(@AuthenticationPrincipal UserDetailsImpl userDetails,
                                                               @RequestParam LocalDate from,
                                                               @RequestParam LocalDate to) {

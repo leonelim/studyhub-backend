@@ -1,0 +1,29 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/notes/previews"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "title": "Повторить физику",
+          "preview": "вшцфшоувупктшьшпк",
+          "emoji": "🦊",
+          "ownerRole": "STUDENT"
+        },
+        {
+          "title": "Повторить физику",
+          "preview": "вшцфшоувупктшьшпк",
+          "emoji": "🦊",
+          "ownerRole": "TEACHER"
+        }
+      ]
+order: 1000

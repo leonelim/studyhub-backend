@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/notes/:id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  id: "8508"
+settings: {}
+examples: ./.resources/Get note by id.resources/examples
+order: 1000

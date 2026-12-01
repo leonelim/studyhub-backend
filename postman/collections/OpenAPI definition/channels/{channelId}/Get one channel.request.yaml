@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/channels/:channelId"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  channelId: "8508"
+settings: {}
+examples: ./.resources/Get one channel.resources/examples
+order: 2000

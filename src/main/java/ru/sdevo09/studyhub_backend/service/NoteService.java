@@ -3,6 +3,8 @@ package ru.sdevo09.studyhub_backend.service;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import ru.sdevo09.studyhub_backend.model.Note;
+import ru.sdevo09.studyhub_backend.model.Topic;
+import ru.sdevo09.studyhub_backend.model.User;
 import ru.sdevo09.studyhub_backend.repository.NoteRepository;
 
 import java.util.List;
@@ -15,13 +17,22 @@ public class NoteService {
     public List<Note> getAllPreviews(int userId) {
         return noteRepository.findByUserId(userId);
     }
+    public List<Note> getAllPreviewsByTopic(int userId, int topicId) {
+        return noteRepository.findByUserIdAndTopicId(userId, topicId);
+    }
     public Optional<Note> getNote(int id) {
         return noteRepository.findById(id);
     }
-    public void saveNote(int userId, Note note) {
-        noteRepository.saveNote(userId, note);
+    public int saveNote(int userId, User.Role role, Note note) {
+        return noteRepository.saveNote(userId, role, note);
     }
     public void pinNote(int noteId, int lessonId) {
         noteRepository.pinNote(noteId, lessonId);
+    }
+    public List<Topic> getTopics(int userId) {
+        return noteRepository.findTopics(userId);
+    }
+    public int saveTopic(int userId, Topic topic) {
+        return noteRepository.saveTopic(userId, topic);
     }
 }

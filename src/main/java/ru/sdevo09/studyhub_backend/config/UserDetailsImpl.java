@@ -6,22 +6,26 @@ import lombok.Setter;
 import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
+import ru.sdevo09.studyhub_backend.model.User;
 
 import java.util.Collection;
 import java.util.List;
 
 @NoArgsConstructor
 public class UserDetailsImpl implements UserDetails {
-    UserDetailsImpl(int id, String email, String password) {
+    UserDetailsImpl(int id, String email, String password, User.Role role) {
         this.id = id;
         this.email = email;
         this.password = password;
         this.authorities = List.of();
+        this.role = role;
     }
     @Getter
     private int id;
     private String email;
     private String password;
+    @Getter
+    private User.Role role;
     @Setter
     private List<GrantedAuthority> authorities;
 
