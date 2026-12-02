@@ -31,7 +31,7 @@ public class ScheduleController implements ScheduleDoc {
                                                              @RequestParam LocalDate from,
                                                              @RequestParam LocalDate to) {
         User user = userRepository.findById(userDetails.getId()).get();
-        if (user.getRole() == User.Role.STUDENT) {
+        if (user.getRole() == User.Role.STUDENT || user.getRole() == User.Role.STUDENT_LEADER) {
             int groupId = studentRepository.findGroupIdById(user.getId());
             return ResponseEntity.ok(scheduleRepository.findEntriesBetween(groupId, from, to));
         }
@@ -42,7 +42,7 @@ public class ScheduleController implements ScheduleDoc {
                                                               @RequestParam LocalDate from,
                                                               @RequestParam LocalDate to) {
         User user = userRepository.findById(userDetails.getId()).get();
-        if (user.getRole() == User.Role.STUDENT) {
+        if (user.getRole() == User.Role.STUDENT || user.getRole() == User.Role.STUDENT_LEADER) {
             int groupId = studentRepository.findGroupIdById(user.getId());
             var res = scheduleRepository.findPreviewEntriesBetween(groupId, from, to);
             return ResponseEntity.ok(res);

@@ -21,7 +21,7 @@ public class User {
     private Role role;
     private String profilePicture;
     public enum Role {
-        STUDENT, TEACHER, GROUP_LEADER, ADMIN
+        STUDENT, TEACHER, STUDENT_LEADER, ADMIN
     }
     private Integer course;
 }

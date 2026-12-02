@@ -26,25 +26,25 @@ public class NoteRepository {
             """;
     private static final String SQL_FIND_BY_USER_ID= """
             select id, title, left(content, 20) as content,
-                emoji, owner_role as ownerRole, lesson_id
+                emoji, owner_role as ownerRole, lesson_id, topic_id, (extract(epoch from updated_at) * 1000)::bigint as updated_at
             from notes
             where user_id = ?
             """;
     private static final String SQL_FIND_BY_USER_ID_AND_TOPIC_ID = """
             select id, title, left(content, 20) as content,
-                emoji, owner_role as ownerRole, lesson_id as lessonId
+                emoji, owner_role as ownerRole, lesson_id, topic_id, (extract(epoch from updated_at) * 1000)::bigint as updated_at
             from notes
             where user_id = ? and topic_id = ?
             """;
     private static final String SQL_FIND_BY_ID = """
             select id, user_id as "userId", title, content,
-                emoji, owner_role as ownerRole, lesson_id as lessonId
+                emoji, owner_role as ownerRole, lesson_id, topic_id, (extract(epoch from updated_at) * 1000)::bigint as updated_at
             from notes
             where id = ?
             """;
     private static final String SQL_FIND_BY_LESSON_ID = """
             select id, title, left(content, 20) as preview,
-                emoji, owner_role as ownerRole, lesson_id as lessonId
+                emoji, owner_role as ownerRole, lesson_id, topic_id, (extract(epoch from updated_at) * 1000)::bigint as updated_at
             from notes
             where lesson_id = ?
             """;
