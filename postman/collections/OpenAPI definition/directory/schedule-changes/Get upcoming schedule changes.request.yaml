@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}/directory/schedule-changes"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+order: 12000

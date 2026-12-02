@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/chat-topics/memberships"
+method: PUT
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "ids": [
+        1
+      ],
+      "topic": "c020a4db-0dd8-4240-a784-2dbb679ce501"
+    }
+settings: {}
+order: 9000

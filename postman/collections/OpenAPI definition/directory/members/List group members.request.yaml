@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}/directory/members"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+order: 14000

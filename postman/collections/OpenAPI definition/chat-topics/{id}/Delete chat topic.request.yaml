@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}/chat-topics/:id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  id: "c020a4db-0dd8-4240-a784-2dbb679ce501"
+settings: {}
+order: 7000

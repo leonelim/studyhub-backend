@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}/directory/profile"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+order: 13000

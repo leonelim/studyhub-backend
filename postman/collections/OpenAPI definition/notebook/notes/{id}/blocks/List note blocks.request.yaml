@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}/notebook/notes/:id/blocks"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  id: "1"
+settings: {}
+order: 11000
