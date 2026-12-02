@@ -11,11 +11,12 @@ import ru.sdevo09.studyhub_backend.model.User;
 public class DtoMapper {
     public NoteDto toDto(Note note) {
         return new NoteDto(note.getId(), note.getTitle(), note.getContent(),
-                note.getEmoji(), note.getOwnerRole(), note.getLessonId(), null);
+                note.getEmoji(), note.getOwnerRole(), note.getLessonId(),
+                note.getTopicId() == null ? null : new TopicDto(note.getTopicId(), note.getUserId(), null));
     }
     public NotePreviewDto toPreviewDto(Note note) {
         return new NotePreviewDto(note.getId(), note.getTitle(), note.getContent(),
-                note.getEmoji(), note.getOwnerRole());
+                note.getEmoji(), note.getOwnerRole(), note.getLessonId(), note.getTopicId(), note.getUpdatedAt());
     }
     public UserDto toDto(User user) {
         return new UserDto(user.getId(), user.getEmail(), user.getPassword(),
@@ -23,7 +24,7 @@ public class DtoMapper {
                 user.getRole(), user.getProfilePicture(), user.getCourse());
     }
     public MessageDto toDto(Message message) {
-        return new MessageDto(message.id(), message.channelId(), message.priority(), message.text(), message.sentTime());
+        return new MessageDto(message.id(), message.channelId(), message.priority(), message.text(), message.sentTime(), message.author(), message.role());
     }
     public TopicDto toDto(Topic topic) {
         return new TopicDto(topic.getId(), topic.getUserId(), topic.getTitle());

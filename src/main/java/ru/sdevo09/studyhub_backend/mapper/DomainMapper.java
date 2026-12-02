@@ -18,11 +18,11 @@ public class DomainMapper {
     }
     public Note toDomain(NoteDto noteDto) {
         return new Note(null, null, noteDto.title(), noteDto.content(),
-                noteDto.emoji(), noteDto.ownerRole(), noteDto.lesson_id(), noteDto.id());
+                noteDto.emoji(), noteDto.ownerRole(), noteDto.lesson_id(), noteDto.topicDto() == null ? null : noteDto.topicDto().id(), null);
     }
     public Message toDomain(MessageDto messageDto) {
         return new Message(messageDto.id(), messageDto.channelId(), messageDto.priority(),
-                messageDto.text(), messageDto.sentTime());
+                messageDto.text(), messageDto.sentTime(), null, null);
     }
     public Topic toDomain(TopicDto topicDto) {
         return new Topic(topicDto.id(), topicDto.userId(), topicDto.title());

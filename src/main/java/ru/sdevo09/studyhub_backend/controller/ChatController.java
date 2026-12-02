@@ -37,7 +37,10 @@ public class ChatController implements ChatDoc {
     public void sendMessage(@AuthenticationPrincipal UserDetailsImpl userDetails,
                             @RequestBody MessageDto messageDto) {
         var message = domainMapper.toDomain(messageDto);
-        int id = messageRepository.save(message);
+        if (message.text() == null || message.text().isBlank()) {
+            throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.BAD_REQUEST);
+        }
+        int id = messageRepository.save(message, userDetails.getId());
         sseService.sendEventToAll("messageReceived",
                 new MessageNotificationDto(id, message.channelId()));
     }

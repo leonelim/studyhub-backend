@@ -17,9 +17,10 @@ import java.util.Optional;
 public class MessageRepository {
     private JdbcClient jdbcClient;
     private static final String SQL_FIND_MESSAGES_BY_CHANNEL_ID = """
-        select id, channel_id as channelId, priority, text, sent_time as sentTime
-        from messages
-        where channel_id = ?
+        select m.id, m.channel_id, m.priority, m.text, m.sent_time,
+               concat_ws(' ', u.surname,u.name,u.middle_name) as author, u.role::text as role
+        from messages m left join users u on u.id=m.sender_id
+        where m.channel_id = ? order by m.sent_time,m.id
         """;
     private static final String SQL_FIND_CHANNELS = """
         select c.id, left(m.text, 20) as lastMessage, u.name, u.surname, u.middle_name as middleName, s.name as subject, c.title
@@ -38,8 +39,11 @@ public class MessageRepository {
         where c.id = ?
         """;
     private static final String SQL_SAVE = """
-        insert into messages values
-        (default, ?, ?::priority, ?, ?)
+        insert into messages(channel_id,priority,text,sent_time,sender_id)
+        select c.id, ?::priority, ?, current_timestamp, u.id
+        from channels c join users u on u.id=?
+        where c.id=? and ((u.role='TEACHER' and c.teacher_id=u.id)
+            or (u.role='STUDENT_LEADER' and exists(select 1 from students s where s.id=u.id and s.group_id=c.group_id)))
         """;
     private static final String SQL_SAVE2 = """
         update channels
@@ -47,9 +51,9 @@ public class MessageRepository {
         where id = ?
         """;
     private static final String SQL_FIND_BY_ID = """
-            select *
-            from messages
-            where id = ?
+            select m.id,m.channel_id,m.priority,m.text,m.sent_time,
+                   concat_ws(' ',u.surname,u.name,u.middle_name) as author,u.role::text as role
+            from messages m left join users u on u.id=m.sender_id where m.id=?
             """;
     public Optional<Message> findById(int id) {
         return jdbcClient.sql(SQL_FIND_BY_ID).param(id).query(Message.class).optional();
@@ -57,9 +61,13 @@ public class MessageRepository {
     public List<Message> findByChannelId(int channelId) {
         return jdbcClient.sql(SQL_FIND_MESSAGES_BY_CHANNEL_ID).param(channelId).query(Message.class).list();
     }
-    public int save(Message message) {
+    @org.springframework.transaction.annotation.Transactional
+    public int save(Message message, int senderId) {
         KeyHolder keyHolder = new GeneratedKeyHolder();
-        jdbcClient.sql(SQL_SAVE).params(message.channelId(), message.priority().toString(), message.text(), LocalDateTime.now()).update(keyHolder, "id");
+        if (jdbcClient.sql(SQL_SAVE).params(message.priority() == null ? null : message.priority().name(),
+                message.text().trim(), senderId, message.channelId()).update(keyHolder, "id") == 0) {
+            throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.FORBIDDEN);
+        }
         int messageId = keyHolder.getKey().intValue();
         jdbcClient.sql(SQL_SAVE2).params(messageId, message.channelId()).update();
         return messageId;

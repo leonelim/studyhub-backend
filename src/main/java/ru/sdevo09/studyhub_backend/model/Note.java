@@ -18,4 +18,5 @@ public class Note {
     private User.Role ownerRole;
     private Integer lessonId;
     private Integer topicId;
+    private Long updatedAt;
 }

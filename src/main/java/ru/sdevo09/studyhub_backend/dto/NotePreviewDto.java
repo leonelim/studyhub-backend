@@ -13,6 +13,6 @@ public record NotePreviewDto(
         @Schema(example = "🦊")
         String emoji,
         @Schema(example = "null")
-        User.Role ownerRole
+        User.Role ownerRole, Integer lessonId, Integer topicId, Long updatedAt
 ) {}
 
