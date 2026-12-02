@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/notebook/topics/:id"
+method: PUT
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Учёба"
+    }
+pathVariables:
+  id: "1"
+settings: {}
+order: 1000

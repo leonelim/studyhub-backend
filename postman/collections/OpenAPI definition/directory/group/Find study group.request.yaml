@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}/directory/group?query=1"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  query: "1"
+settings: {}
+order: 15000

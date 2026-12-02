@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}/chat-topics"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+order: 16000

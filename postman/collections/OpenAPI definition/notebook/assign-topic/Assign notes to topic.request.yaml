@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/notebook/assign-topic"
+method: PUT
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "note_ids": [
+        1
+      ],
+      "topic_id": null
+    }
+settings: {}
+order: 5000

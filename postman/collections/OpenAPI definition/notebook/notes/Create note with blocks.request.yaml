@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/notebook/notes"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Конспект",
+      "description": "Заметки к занятию",
+      "topic_id": null,
+      "lesson_id": null,
+      "blocks": [
+        {
+          "id": "block-1",
+          "title": "Введение",
+          "text": "Текст блока",
+          "emoji": null
+        }
+      ]
+    }
+settings: {}
+order: 10000
