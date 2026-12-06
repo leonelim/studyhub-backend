@@ -7,7 +7,7 @@ public record Message(
         int channelId,
         Priority priority,
         String text,
-        LocalDateTime sentTime, String author, String role
+        LocalDateTime sentTime, String author, String role, String avatarUrl
 ) {
     public enum Priority {
         LOW, MEDIUM, HIGH

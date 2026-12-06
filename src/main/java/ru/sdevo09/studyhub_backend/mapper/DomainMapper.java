@@ -22,7 +22,7 @@ public class DomainMapper {
     }
     public Message toDomain(MessageDto messageDto) {
         return new Message(messageDto.id(), messageDto.channelId(), messageDto.priority(),
-                messageDto.text(), messageDto.sentTime(), null, null);
+                messageDto.text(), messageDto.sentTime(), null, null, null);
     }
     public Topic toDomain(TopicDto topicDto) {
         return new Topic(topicDto.id(), topicDto.userId(), topicDto.title());

@@ -16,4 +16,6 @@ public record NoteDto(
         User.Role ownerRole,
                       @Schema(example = "1")
                       Integer lesson_id,
-        @Schema(example = "null") TopicDto topicDto) {}
+        @Schema(example = "null") TopicDto topicDto, LessonContext lessonContext) {
+    public record LessonContext(String title, String date, String room) {}
+}

@@ -26,6 +26,33 @@ public class ScheduleController implements ScheduleDoc {
     private UserRepository userRepository;
     private StudentRepository studentRepository;
 
+    private org.springframework.jdbc.core.simple.JdbcClient jdbc;
+
+    public record Day(LocalDate date, List<ScheduleEntryDto> lessons) {}
+    public record Week(int number, List<Day> days) {}
+    public record Calendar(int groupId, String groupName, List<Week> weeks) {}
+
+    @GetMapping("/weeks")
+    public Calendar weeks(@AuthenticationPrincipal UserDetailsImpl user, @RequestParam(required=false) String query,
+                          @RequestParam LocalDate from, @RequestParam LocalDate to) {
+        var group = (query == null
+                ? jdbc.sql("select g.id,g.name from groups g join students s on s.group_id=g.id where s.id=?").param(user.getId())
+                : jdbc.sql("select id,name from groups where lower(name)=lower(?) or id::text=? order by id limit 1").params(query.trim(),query.trim()))
+                .query(StudyDirectoryController.GroupInfo.class).optional()
+                .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND));
+        if (to.isBefore(from) || to.isAfter(from.plusYears(1))) {
+            throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.BAD_REQUEST);
+        }
+        var lessons = scheduleRepository.findEntriesBetween(group.id(), from, to).stream()
+                .sorted(java.util.Comparator.comparing(ScheduleEntryDto::getStart).thenComparingInt(ScheduleEntryDto::getId))
+                .collect(java.util.stream.Collectors.groupingBy(ScheduleEntryDto::getDate));
+        var weeks = new java.util.LinkedHashMap<LocalDate,List<Day>>();
+        from.datesUntil(to.plusDays(1)).forEach(date -> weeks.computeIfAbsent(date.with(java.time.DayOfWeek.MONDAY),
+                ignored -> new java.util.ArrayList<>()).add(new Day(date, lessons.getOrDefault(date,List.of()))));
+        return new Calendar(group.id(),group.name(),weeks.entrySet().stream().map(entry ->
+                new Week(entry.getKey().get(java.time.temporal.IsoFields.WEEK_OF_WEEK_BASED_YEAR),entry.getValue())).toList());
+    }
+
     @GetMapping
     public ResponseEntity<List<ScheduleEntryDto>> getEntries(@AuthenticationPrincipal UserDetailsImpl userDetails,
                                                              @RequestParam LocalDate from,

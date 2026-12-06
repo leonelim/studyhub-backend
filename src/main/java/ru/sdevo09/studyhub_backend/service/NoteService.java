@@ -9,6 +9,7 @@ import ru.sdevo09.studyhub_backend.repository.NoteRepository;
 
 import java.util.List;
 import java.util.Optional;
+import ru.sdevo09.studyhub_backend.dto.NoteDto;
 
 @AllArgsConstructor
 @Service
@@ -20,6 +21,10 @@ public class NoteService {
     public List<Note> getAllPreviewsByTopic(int userId, int topicId) {
         return noteRepository.findByUserIdAndTopicId(userId, topicId);
     }
+    public NoteDto.LessonContext lessonContext(Integer id) {
+        return id == null ? null : noteRepository.lessonContext(id);
+    }
+
     public Optional<Note> getNote(int id) {
         return noteRepository.findById(id);
     }

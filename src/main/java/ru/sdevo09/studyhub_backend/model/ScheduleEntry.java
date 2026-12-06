@@ -26,7 +26,7 @@ public class ScheduleEntry {
     private LocalDate date;
     private Presence presence;
     public enum LessonType {
-        LESSON, PRACTICE, LABORATORY, EXAM
+        LESSON, PRACTICE, LABORATORY, EXAM, CONFERENCE
     }
     public enum Presence {
         NEED_TO_CHECK,
