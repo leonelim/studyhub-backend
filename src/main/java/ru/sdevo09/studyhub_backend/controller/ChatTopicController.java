@@ -49,14 +49,18 @@ public class ChatTopicController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @org.springframework.transaction.annotation.Transactional
     public void assign(@AuthenticationPrincipal UserDetailsImpl user, @RequestBody Assignment assignment) {
-        if (assignment.ids() == null || assignment.topic() == null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        if (assignment.ids() == null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         for (int channel : assignment.ids()) {
+            if (assignment.topic() == null) {
+                jdbc.sql("delete from chat_topic_channels where channel_id=? and user_id=?").params(channel,user.getId()).update();
+                continue;
+            }
             int rows = jdbc.sql("""
                     insert into chat_topic_channels(user_id,channel_id,topic_id)
                     select t.user_id,c.id,t.id from chat_topics t join channels c on c.id=?
                     where t.user_id=? and t.id=? and (c.teacher_id=t.user_id or exists
                         (select 1 from students s where s.id=t.user_id and s.group_id=c.group_id))
-                    on conflict (user_id,channel_id) do update set topic_id=excluded.topic_id
+                    on conflict (user_id,channel_id) do update set topic_id=excluded.topic_id, pinned=(chat_topic_channels.topic_id=excluded.topic_id and chat_topic_channels.pinned)
                     """).params(channel,user.getId(),assignment.topic()).update();
             if (rows == 0) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }

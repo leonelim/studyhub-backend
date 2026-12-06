@@ -9,5 +9,5 @@ public record MessageDto(
         int channelId,
         Message.Priority priority,
         String text,
-        LocalDateTime sentTime, String author, String role
+        LocalDateTime sentTime, String author, String role, String avatarUrl
 ) {}

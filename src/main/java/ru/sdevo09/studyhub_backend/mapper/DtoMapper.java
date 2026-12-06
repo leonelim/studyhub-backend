@@ -9,10 +9,10 @@ import ru.sdevo09.studyhub_backend.model.User;
 
 @Component
 public class DtoMapper {
-    public NoteDto toDto(Note note) {
+    public NoteDto toDto(Note note, NoteDto.LessonContext context) {
         return new NoteDto(note.getId(), note.getTitle(), note.getContent(),
                 note.getEmoji(), note.getOwnerRole(), note.getLessonId(),
-                note.getTopicId() == null ? null : new TopicDto(note.getTopicId(), note.getUserId(), null));
+                note.getTopicId() == null ? null : new TopicDto(note.getTopicId(), note.getUserId(), null), context);
     }
     public NotePreviewDto toPreviewDto(Note note) {
         return new NotePreviewDto(note.getId(), note.getTitle(), note.getContent(),
@@ -24,7 +24,7 @@ public class DtoMapper {
                 user.getRole(), user.getProfilePicture(), user.getCourse());
     }
     public MessageDto toDto(Message message) {
-        return new MessageDto(message.id(), message.channelId(), message.priority(), message.text(), message.sentTime(), message.author(), message.role());
+        return new MessageDto(message.id(), message.channelId(), message.priority(), message.text(), message.sentTime(), message.author(), message.role(), message.avatarUrl());
     }
     public TopicDto toDto(Topic topic) {
         return new TopicDto(topic.getId(), topic.getUserId(), topic.getTitle());

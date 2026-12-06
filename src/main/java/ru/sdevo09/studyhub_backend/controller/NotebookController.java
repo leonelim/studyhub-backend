@@ -18,17 +18,17 @@ public class NotebookController {
     private final JdbcClient jdbc;
 
     public record Block(String id, String text, String title, String emoji) {}
-    public record Entry(String title, String description, Integer topic_id, Integer lesson_id, List<Block> blocks) {}
+    public record Entry(String title, String description, String emoji, Integer topic_id, Integer lesson_id, List<Block> blocks) {}
 
     @PostMapping("/notes")
     @Transactional
     public int create(@AuthenticationPrincipal UserDetailsImpl user, @RequestBody Entry entry) {
         validate(user, entry);
         int id = jdbc.sql("""
-                insert into notes(user_id,title,content,owner_role,topic_id,lesson_id)
-                values (?, ?, ?, ?::user_role, ?, ?) returning id
+                insert into notes(user_id,title,content,owner_role,topic_id,lesson_id,emoji)
+                values (?, ?, ?, ?::user_role, ?, ?, ?) returning id
                 """).params(user.getId(), entry.title().trim(), entry.description(), user.getRole().name(),
-                            entry.topic_id(), entry.lesson_id()).query(Integer.class).single();
+                            entry.topic_id(), entry.lesson_id(), entry.emoji()).query(Integer.class).single();
         writeBlocks(id, entry.blocks());
         return id;
     }
@@ -38,9 +38,16 @@ public class NotebookController {
     public void update(@AuthenticationPrincipal UserDetailsImpl user, @PathVariable int id, @RequestBody Entry entry) {
         validate(user, entry);
         requireChanged(jdbc.sql("""
-                update notes set title=?, content=?, topic_id=?, lesson_id=? where id=? and user_id=?
-                """).params(entry.title().trim(), entry.description(), entry.topic_id(), entry.lesson_id(), id, user.getId()).update());
+                update notes set title=?, content=?, topic_id=?, lesson_id=?, emoji=? where id=? and user_id=?
+                """).params(entry.title().trim(), entry.description(), entry.topic_id(), entry.lesson_id(), entry.emoji(), id, user.getId()).update());
         writeBlocks(id, entry.blocks());
+    }
+
+    @PutMapping("/notes/{id}/lesson")
+    public void linkLesson(@AuthenticationPrincipal UserDetailsImpl user, @PathVariable int id,
+                           @RequestParam(required = false) Integer lessonId) {
+        requireChanged(jdbc.sql("update notes set lesson_id=? where id=? and user_id=?")
+                .params(lessonId, id, user.getId()).update());
     }
 
     @DeleteMapping("/notes/{id}")

@@ -18,7 +18,7 @@ public class MessageRepository {
     private JdbcClient jdbcClient;
     private static final String SQL_FIND_MESSAGES_BY_CHANNEL_ID = """
         select m.id, m.channel_id, m.priority, m.text, m.sent_time,
-               concat_ws(' ', u.surname,u.name,u.middle_name) as author, u.role::text as role
+               concat_ws(' ', u.surname,u.name,u.middle_name) as author, u.role::text as role, u.profile_picture as avatar_url
         from messages m left join users u on u.id=m.sender_id
         where m.channel_id = ? order by m.sent_time,m.id
         """;
@@ -52,7 +52,7 @@ public class MessageRepository {
         """;
     private static final String SQL_FIND_BY_ID = """
             select m.id,m.channel_id,m.priority,m.text,m.sent_time,
-                   concat_ws(' ',u.surname,u.name,u.middle_name) as author,u.role::text as role
+                   concat_ws(' ',u.surname,u.name,u.middle_name) as author,u.role::text as role, u.profile_picture as avatar_url
             from messages m left join users u on u.id=m.sender_id where m.id=?
             """;
     public Optional<Message> findById(int id) {

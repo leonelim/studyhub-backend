@@ -27,19 +27,34 @@ public class ImageStorageService {
     }
 
     public void saveImage(int userId, MultipartFile file) {
-        String name = file.getOriginalFilename();
-        String extension = name.substring(name.lastIndexOf('.'));
-        IO.println("extension" + extension);
-
-        try {
-            String key = Integer.toString(userId);
-            s3Client.putObject(
-                    PutObjectRequest.builder().bucket(bucket).key(key + extension).build(),
-                    RequestBody.fromInputStream(file.getInputStream(), file.getSize())
-            );
-            userRepository.saveProfilePictureUrl(userId, "%s/%s/%s%s".formatted(endpoint, bucket, key, extension));
+        String extension = switch (java.util.Objects.toString(file.getContentType(), "")) {
+            case "image/jpeg" -> ".jpg";
+            case "image/png" -> ".png";
+            case "image/webp" -> ".webp";
+            case "image/heic", "image/heif" -> ".heic";
+            case "image/gif" -> ".gif";
+            case "image/avif" -> ".avif";
+            default -> throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.UNSUPPORTED_MEDIA_TYPE);
+        };
+        String key = userId + extension;
+        try (var stream = file.getInputStream()) {
+            s3Client.putObject(PutObjectRequest.builder().bucket(bucket).key(key).contentType(file.getContentType()).build(),
+                    RequestBody.fromInputStream(stream, file.getSize()));
+            userRepository.saveProfilePictureUrl(userId, "/users/pictures/" + key + "?v=" + java.util.UUID.randomUUID());
         } catch (IOException e) {
-            throw new RuntimeException("Error uploading file");
+            throw new java.io.UncheckedIOException(e);
+        }
+    }
+
+    public org.springframework.http.ResponseEntity<byte[]> picture(String key) {
+        if (!key.matches("[0-9]+[.](jpg|png|webp|heic|gif|avif)"))
+            throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND);
+        try {
+            var image = s3Client.getObjectAsBytes(r -> r.bucket(bucket).key(key));
+            return org.springframework.http.ResponseEntity.ok().contentType(
+                org.springframework.http.MediaType.parseMediaType(image.response().contentType())).body(image.asByteArray());
+        } catch (software.amazon.awssdk.services.s3.model.NoSuchKeyException e) {
+            throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND);
         }
     }
 }

@@ -13,6 +13,7 @@ import ru.sdevo09.studyhub_backend.model.User;
 
 import java.util.List;
 import java.util.Optional;
+import ru.sdevo09.studyhub_backend.dto.NoteDto;
 
 @AllArgsConstructor
 @Repository
@@ -72,6 +73,13 @@ public class NoteRepository {
     public List<Note> findByUserIdAndTopicId(int userId, int topicId) {
         return jdbcClient.sql(SQL_FIND_BY_USER_ID_AND_TOPIC_ID).params(userId, topicId).query(Note.class).list();
     }
+    public NoteDto.LessonContext lessonContext(int id) {
+        return jdbcClient.sql("""
+                select s.name as title, cast(e.date as text) as date, e.room
+                from schedule_entries e join subjects s on s.id = e.subject_id where e.id = ?
+                """).param(id).query(NoteDto.LessonContext.class).optional().orElse(null);
+    }
+
     public Optional<Note> findById(int id) {
         return jdbcClient.sql(SQL_FIND_BY_ID).param(id).query(Note.class).optional();
     }

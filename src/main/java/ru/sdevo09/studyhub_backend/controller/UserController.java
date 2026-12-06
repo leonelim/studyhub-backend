@@ -27,9 +27,14 @@ public class UserController implements UserDoc {
                 .orElseThrow(NotFoundException::new));
     }
 
+    @GetMapping("/pictures/{key}")
+    public ResponseEntity<byte[]> picture(@PathVariable String key) {
+        return imageStorageService.picture(key);
+    }
+
     @PutMapping("/picture")
     public ResponseEntity<Void> changeProfilePicture(@AuthenticationPrincipal UserDetailsImpl userDetails,
-            @RequestParam MultipartFile file) {
+            @RequestPart("file") MultipartFile file) {
         imageStorageService.saveImage(userDetails.getId(), file);
         return ResponseEntity.status(204).build();
     }

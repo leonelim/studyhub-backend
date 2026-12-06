@@ -48,7 +48,7 @@ public class NoteController implements NoteDoc {
     public ResponseEntity<NoteDto> getNote(@AuthenticationPrincipal
                                                UserDetailsImpl userDetails,
                                            @PathVariable int id) {
-        var res = noteService.getNote(id).map(note -> dtoMapper.toDto(note));
+        var res = noteService.getNote(id).map(note -> dtoMapper.toDto(note, noteService.lessonContext(note.getLessonId())));
         return res.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
     @PostMapping("/notes")

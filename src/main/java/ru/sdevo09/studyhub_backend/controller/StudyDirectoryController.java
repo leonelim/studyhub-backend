@@ -17,7 +17,7 @@ public class StudyDirectoryController {
     public record Profile(String name,String surname,String middleName,String email,String profilePicture,
                           Integer course,String groupName,String faculty,String program,String studyForm,List<Performance> academicPerformance) {}
     public record Performance(String period,double score,int completed,List<String> disciplines) {}
-    public record Member(String name,String birthDate,String role) {}
+    public record Member(String name,String birthDate,String role,String avatarUrl) {}
     public record GroupInfo(int id,String name) {}
     public record Change(String id,String lessonId,long changedAt,String summary) {}
 
@@ -47,10 +47,21 @@ public class StudyDirectoryController {
     @GetMapping("/members")
     public List<Member> members(@AuthenticationPrincipal UserDetailsImpl user) {
         return jdbc.sql("""
-                select concat_ws(' ',u.surname,u.name,u.middle_name) as name,u.birth_date::text as birth_date,u.role::text as role
+                select concat_ws(' ',u.surname,u.name,u.middle_name) as name,u.birth_date::text as birth_date,u.role::text as role,u.profile_picture as avatar_url
                 from students me join students s on me.group_id=s.group_id join users u on u.id=s.id
                 where me.id=? order by u.surname,u.name,u.id
                 """).param(user.getId()).query(Member.class).list();
+    }
+
+    /** Finds group names by a literal substring or an exact numeric ID. */
+    @GetMapping("/groups")
+    public List<String> searchGroups(@RequestParam String query) {
+        String term = query.trim();
+        if (term.isEmpty()) return List.of();
+        return jdbc.sql("""
+                select name from groups where strpos(lower(name), lower(?)) > 0 or id::text=?
+                order by (lower(name)=lower(?) or id::text=?) desc, name, id limit 20
+                """).params(term, term, term, term).query(String.class).list();
     }
 
     @GetMapping("/group")
