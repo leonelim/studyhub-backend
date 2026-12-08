@@ -8,7 +8,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
-import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -31,7 +30,7 @@ public interface AuthDoc {
             }),
             @ApiResponse(responseCode = "401", description = "Login fail", content = @Content)
     })
-    ResponseEntity<SessionDto> login(@RequestBody @Valid LoginDto loginDto,
+    ResponseEntity<SessionDto> login(@RequestBody LoginDto loginDto,
                                      HttpServletRequest request);
 
     /*

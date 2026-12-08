@@ -1,5 +1,6 @@
 package ru.sdevo09.studyhub_backend.controller;
 
+import java.util.List;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -12,8 +13,6 @@ import ru.sdevo09.studyhub_backend.dto.TopicDto;
 import ru.sdevo09.studyhub_backend.mapper.DomainMapper;
 import ru.sdevo09.studyhub_backend.mapper.DtoMapper;
 import ru.sdevo09.studyhub_backend.service.NoteService;
-
-import java.util.List;
 
 @RestController
 @AllArgsConstructor
@@ -48,7 +47,7 @@ public class NoteController implements NoteDoc {
     public ResponseEntity<NoteDto> getNote(@AuthenticationPrincipal
                                                UserDetailsImpl userDetails,
                                            @PathVariable int id) {
-        var res = noteService.getNote(id).map(note -> dtoMapper.toDto(note, noteService.lessonContext(note.getLessonId())));
+        var res = noteService.findNoteDto(id);
         return res.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
     @PostMapping("/notes")

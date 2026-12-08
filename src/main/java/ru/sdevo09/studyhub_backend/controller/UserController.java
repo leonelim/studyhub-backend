@@ -8,23 +8,19 @@ import org.springframework.web.multipart.MultipartFile;
 import ru.sdevo09.studyhub_backend.config.UserDetailsImpl;
 import ru.sdevo09.studyhub_backend.controller.doc.UserDoc;
 import ru.sdevo09.studyhub_backend.dto.UserDto;
-import ru.sdevo09.studyhub_backend.exception.NotFoundException;
-import ru.sdevo09.studyhub_backend.mapper.DtoMapper;
-import ru.sdevo09.studyhub_backend.repository.UserRepository;
 import ru.sdevo09.studyhub_backend.service.ImageStorageService;
+import ru.sdevo09.studyhub_backend.service.UserService;
 
 @AllArgsConstructor
 @RestController
 @RequestMapping("/users")
 public class UserController implements UserDoc {
-    private UserRepository userRepository;
+    private final UserService userService;
     private ImageStorageService imageStorageService;
-    private DtoMapper dtoMapper;
 
     @GetMapping("/me")
     public ResponseEntity<UserDto> getUser(@AuthenticationPrincipal UserDetailsImpl user) {
-        return ResponseEntity.ok(userRepository.findById(user.getId()).map(use -> dtoMapper.toDto(use))
-                .orElseThrow(NotFoundException::new));
+        return ResponseEntity.ok(userService.findUser(user.getId()));
     }
 
     @GetMapping("/pictures/{key}")

@@ -1,20 +1,25 @@
 package ru.sdevo09.studyhub_backend.service;
 
+import java.util.List;
+import java.util.Optional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import ru.sdevo09.studyhub_backend.dto.NoteDto;
+import ru.sdevo09.studyhub_backend.mapper.DtoMapper;
 import ru.sdevo09.studyhub_backend.model.Note;
 import ru.sdevo09.studyhub_backend.model.Topic;
 import ru.sdevo09.studyhub_backend.model.User;
 import ru.sdevo09.studyhub_backend.repository.NoteRepository;
 
-import java.util.List;
-import java.util.Optional;
-import ru.sdevo09.studyhub_backend.dto.NoteDto;
-
 @AllArgsConstructor
 @Service
 public class NoteService {
     private NoteRepository noteRepository;
+    private final DtoMapper dtoMapper;
+
+    public Optional<NoteDto> findNoteDto(int id) {
+        return getNote(id).map(note -> dtoMapper.toDto(note, lessonContext(note.getLessonId())));
+    }
     public List<Note> getAllPreviews(int userId) {
         return noteRepository.findByUserId(userId);
     }
