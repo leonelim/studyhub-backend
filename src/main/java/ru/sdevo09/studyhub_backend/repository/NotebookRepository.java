@@ -52,10 +52,9 @@ public class NotebookRepository {
     }
 
     public int assign(int userId, int id, Integer topicId) {
-        return jdbc.sql("""
-                    update notes set topic_id=? where id=? and user_id=? and
-                    (cast(? as integer) is null or exists(select 1 from note_topics where id=? and user_id=?))
-                    """).params(topicId,id,userId,topicId,topicId,userId).update();
+        boolean changed = jdbc.sql("call assign_note_topic(?, ?, ?, false)")
+                .params(userId, id, topicId).query(Boolean.class).single();
+        return changed ? 1 : 0;
     }
 
     public boolean ownsTopic(int userId, int topicId) {
