@@ -14,11 +14,11 @@ import ru.sdevo09.studyhub_backend.model.User;
 public class DomainMapper {
     public User toDomain(UserDto userDto) {
         return new User(null, userDto.email(), userDto.password(), userDto.name(),
-                userDto.surname(), userDto.middleName(), userDto.role(), userDto.profilePicture(), userDto.course());
+                userDto.surname(), userDto.middleName(), userDto.role(), userDto.profilePicture());
     }
     public Note toDomain(NoteDto noteDto) {
-        return new Note(null, null, noteDto.title(), noteDto.content(),
-                noteDto.emoji(), noteDto.ownerRole(), noteDto.lesson_id(), noteDto.id());
+        return new Note(null, null, noteDto.title(), noteDto.text(),
+                noteDto.emoji(), noteDto.lesson_id(), null);
     }
     public Message toDomain(MessageDto messageDto) {
         return new Message(messageDto.id(), messageDto.channelId(), messageDto.priority(),

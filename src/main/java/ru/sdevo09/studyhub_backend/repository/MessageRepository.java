@@ -17,39 +17,32 @@ import java.util.Optional;
 public class MessageRepository {
     private JdbcClient jdbcClient;
     private static final String SQL_FIND_MESSAGES_BY_CHANNEL_ID = """
-        select id, channel_id as channelId, priority, text, sent_time as sentTime
+        select message_id as id, channel_id, priority, text, sent_time
         from messages
         where channel_id = ?
         """;
     private static final String SQL_FIND_CHANNELS = """
-        select c.id, left(m.text, 20) as lastMessage, u.name, u.surname, u.middle_name as middleName, s.name as subject, c.title
+        select c.channel_id as id, (select left(text, 20) from messages where channel_id = c.channel_id order by message_id desc limit 1) as lastMessage, u.name, u.surname, u.middle_name as middleName, s.name as subject, c.title
         from channels c
-        left join messages m on m.id = c.last_message_id
-        join users u on u.id = c.teacher_id
-        join subjects s on s.id = c.subject_id
+        join users u on u.user_id = c.teacher_id
+        join subjects s on s.subject_id = c.subject_id
         where group_id = ?
         """;
     private static final String SQL_FIND_CHANNEL_BY_ID = """
-        select c.id, left(m.text, 20) as lastMessage, u.name, u.surname, u.middle_name as middleName, s.name as subject, c.title
+        select c.channel_id as id, (select left(text, 20) from messages where channel_id = c.channel_id order by message_id desc limit 1) as lastMessage, u.name, u.surname, u.middle_name as middleName, s.name as subject, c.title
         from channels c
-        left join messages m on m.id = c.last_message_id
-        join users u on u.id = c.teacher_id
-        join subjects s on s.id = c.subject_id
-        where c.id = ?
+        join users u on u.user_id = c.teacher_id
+        join subjects s on s.subject_id = c.subject_id
+        where channel_id = ?
         """;
     private static final String SQL_SAVE = """
         insert into messages values
-        (default, ?, ?::priority, ?, ?)
-        """;
-    private static final String SQL_SAVE2 = """
-        update channels
-        set last_message_id = ?
-        where id = ?
+        (default, ?, ?::priority, ?, ?, ?)
         """;
     private static final String SQL_FIND_BY_ID = """
-            select *
+            select message_id as id, channel_id, text, priority, sent_time
             from messages
-            where id = ?
+            where message_id = ?
             """;
     public Optional<Message> findById(int id) {
         return jdbcClient.sql(SQL_FIND_BY_ID).param(id).query(Message.class).optional();
@@ -57,11 +50,10 @@ public class MessageRepository {
     public List<Message> findByChannelId(int channelId) {
         return jdbcClient.sql(SQL_FIND_MESSAGES_BY_CHANNEL_ID).param(channelId).query(Message.class).list();
     }
-    public int save(Message message) {
+    public int save(Message message, Integer userId) {
         KeyHolder keyHolder = new GeneratedKeyHolder();
-        jdbcClient.sql(SQL_SAVE).params(message.channelId(), message.priority().toString(), message.text(), LocalDateTime.now()).update(keyHolder, "id");
+        jdbcClient.sql(SQL_SAVE).params(message.channelId(), message.priority().toString(), message.text(), LocalDateTime.now(), userId).update(keyHolder, "message_id");
         int messageId = keyHolder.getKey().intValue();
-        jdbcClient.sql(SQL_SAVE2).params(messageId, message.channelId()).update();
         return messageId;
     }
     public List<ChannelDto> findChannels(int groupId) {

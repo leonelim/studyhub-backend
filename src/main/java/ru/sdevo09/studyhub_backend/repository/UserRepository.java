@@ -15,25 +15,25 @@ public class UserRepository {
     private final JdbcClient jdbcClient;
     private final PasswordEncoder passwordEncoder;
     private static final String SQL_FIND_BY_EMAIL_SECURITY = """
-            select id, email, password, role
+            select user_id as id, email, password, role
             from users
             where email = ?
             """;
     private static final String SQL_FIND_BY_EMAIL = """
-            select id, email, name, surname, middle_name as middleName,
-                role, profile_picture as profilePicture, course
+            select user_id as id, email, name, surname, middle_name as middleName,
+                role, profile_picture as profilePicture
             from users
             where email = ?
             """;
     private static final String SQL_FIND_BY_ID= """
-            select id, email, name, surname, middle_name as middleName,
-                role, profile_picture as profilePicture, course
+            select user_id as id, email, name, surname, middle_name as middleName,
+                role, profile_picture as profilePicture
             from users
-            where id = ?
+            where user_id = ?
             """;
     private static final String SQL_SAVE_USER = """
             insert into users
-            values (?, ?, ?, ?, ?, ?, ?::user_role, course)
+            values (?, ?, ?, ?, ?, ?, ?::user_role)
             """;
     private static final String SQL_CHANGE_PASSWORD = """
             update users
@@ -43,7 +43,7 @@ public class UserRepository {
     private static final String SQL_SAVE_PROFILE_PICTURE_URL = """
             update users
             set profile_picture = ?
-            where id = ?
+            where user_id = ?
             """;
 
     public void saveProfilePictureUrl(int id, String url) {

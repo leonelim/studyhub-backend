@@ -11,8 +11,6 @@ public record NotePreviewDto(
         @Schema(example = "вшцфшоувупктшьшпк")
         String preview,
         @Schema(example = "🦊")
-        String emoji,
-        @Schema(example = "null")
-        User.Role ownerRole
+        String emoji
 ) {}
 

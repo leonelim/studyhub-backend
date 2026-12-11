@@ -13,9 +13,8 @@ public class Note {
     private Integer id;
     private Integer userId;
     private String title;
-    private String content;
+    private String text;
     private String emoji;
-    private User.Role ownerRole;
     private Integer lessonId;
     private Integer topicId;
 }

@@ -20,38 +20,38 @@ public class NoteRepository {
     private final JdbcClient jdbcClient;
     private final PasswordEncoder passwordEncoder;
     private static final String SQL_SAVE_NOTE= """
-            insert into notes
+            insert into notes (user_id, title, text, emoji)
             values
-            (default, ?, ?, ?, ?, ?::user_role, ?, ?)
+            (?, ?, ?, ?)
             """;
     private static final String SQL_FIND_BY_USER_ID= """
-            select id, title, left(content, 20) as content,
-                emoji, owner_role as ownerRole, lesson_id
+            select note_id as id, title, left(text, 20) as text,
+                emoji, lesson_id
             from notes
             where user_id = ?
             """;
     private static final String SQL_FIND_BY_USER_ID_AND_TOPIC_ID = """
-            select id, title, left(content, 20) as content,
-                emoji, owner_role as ownerRole, lesson_id as lessonId
+            select note_id, title, left(text, 20) as text,
+                emoji, lesson_id as lessonId
             from notes
             where user_id = ? and topic_id = ?
             """;
     private static final String SQL_FIND_BY_ID = """
-            select id, user_id as "userId", title, content,
-                emoji, owner_role as ownerRole, lesson_id as lessonId
+            select note_id as id, title, text,
+                emoji, lesson_id as lessonId
             from notes
-            where id = ?
+            where note_id = ?
             """;
     private static final String SQL_FIND_BY_LESSON_ID = """
-            select id, title, left(content, 20) as preview,
-                emoji, owner_role as ownerRole, lesson_id as lessonId
+            select note_id, title, left(text, 20) as preview,
+                emoji, lesson_id
             from notes
             where lesson_id = ?
             """;
     private static final String SQL_PIN_NOTE = """
             update notes
             set lesson_id = ?
-            where id = ?
+            where note_id = ?
             """;
     private static final String SQL_FIND_TOPICS = """
             select *
@@ -80,13 +80,13 @@ public class NoteRepository {
     }
     public int saveNote(int userId, User.Role role, Note note) {
         KeyHolder holder = new GeneratedKeyHolder();
-        jdbcClient.sql(SQL_SAVE_NOTE).params(userId, note.getTitle(), note.getContent(),
-                note.getEmoji(), role.toString(), note.getLessonId(), note.getTopicId()).update(holder, "id");
+        jdbcClient.sql(SQL_SAVE_NOTE).params(userId, note.getTitle(), note.getText(),
+                note.getEmoji()).update(holder, "note_id");
         return holder.getKey().intValue();
     }
     public int saveTopic(int userId, Topic topic) {
         KeyHolder holder = new GeneratedKeyHolder();
-        jdbcClient.sql(SQL_SAVE_TOPIC).params(userId, topic.getTitle()).update(holder, "id");
+        jdbcClient.sql(SQL_SAVE_TOPIC).params(userId, topic.getTitle()).update(holder, "note_topic_id");
         return holder.getKey().intValue();
     }
     public void pinNote(int noteId, int lessonId) {

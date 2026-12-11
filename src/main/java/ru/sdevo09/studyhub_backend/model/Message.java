@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 
 public record Message(
         Integer id,
-        int channelId,
+        Integer channelId,
         Priority priority,
         String text,
         LocalDateTime sentTime

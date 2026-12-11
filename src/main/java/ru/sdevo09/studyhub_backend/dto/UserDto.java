@@ -14,5 +14,4 @@ public record UserDto(Integer id,
                       @Size(max = 50) String surname,
                       @Size(max = 50) String middleName,
                       User.Role role,
-                      String profilePicture,
-                      Integer course) {}
+                      String profilePicture) {}

@@ -12,7 +12,7 @@ public class StudentRepository {
     private static final String SQL_FIND_GROUP_ID = """
             select *
             from students
-            where id = ?
+            where student_id = ?
             """;
     public int findGroupIdById(int id) {
         return jdbcClient.sql(SQL_FIND_GROUP_ID).params(id).query(Student.class).single().getGroupId();

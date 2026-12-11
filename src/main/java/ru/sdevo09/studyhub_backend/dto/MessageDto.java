@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 
 public record MessageDto(
         Integer id,
-        int channelId,
+        Integer channelId,
         Message.Priority priority,
         String text,
         LocalDateTime sentTime

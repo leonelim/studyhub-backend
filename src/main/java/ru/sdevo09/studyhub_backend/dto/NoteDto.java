@@ -9,11 +9,8 @@ public record NoteDto(
         @Schema(example = "физика")
         String title,
         @Schema(example = "повторить")
-        String content,
+        String text,
                       @Schema(example = "\uD83E\uDD8A")
                       String emoji,
-        @Schema(example = "STUDENT")
-        User.Role ownerRole,
                       @Schema(example = "1")
-                      Integer lesson_id,
-        @Schema(example = "null") TopicDto topicDto) {}
+                      Integer lesson_id) {}
