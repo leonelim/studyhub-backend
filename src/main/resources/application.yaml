@@ -23,7 +23,6 @@ logging:
     #org.springframework.security: DEBUG
     org.springframework.jdbc.core.JdbcTemplate: DEBUG
     # (Optional) Logs the parameter values bound to the ? placeholders
-    org.springframework.jdbc.core.StatementCreatorUtils: TRACE
 rustfs:
   endpoint: ${RUSTFS_ENDPOINT:http://localhost:9000}
   access-key: 12345678

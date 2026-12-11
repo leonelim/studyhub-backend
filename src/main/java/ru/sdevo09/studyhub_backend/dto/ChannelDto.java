@@ -7,5 +7,7 @@ public record ChannelDto(
         String name,
         String surname,
         String middleName,
-        String subject
+        String subject,
+        boolean archived,
+        boolean pinned
 ) {}

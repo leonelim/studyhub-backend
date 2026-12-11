@@ -1,16 +1,19 @@
 package ru.sdevo09.studyhub_backend.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import ru.sdevo09.studyhub_backend.model.User;
+import jakarta.validation.constraints.Size;
 
 @Schema
 public record NoteDto(
         @Schema(example = "1") Integer id,
         @Schema(example = "физика")
-        String title,
+        @Size(max = 100) String title,
         @Schema(example = "повторить")
-        String text,
+        @Size(max = 16384) String text,
                       @Schema(example = "\uD83E\uDD8A")
-                      String emoji,
+                      @Size(max = 10) String emoji,
                       @Schema(example = "1")
-                      Integer lesson_id) {}
+                      Integer lesson_id,
+                      Integer topicId,
+                      Boolean pinned,
+                      Boolean topicPinned) {}

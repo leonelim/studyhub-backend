@@ -4,6 +4,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.AllArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
@@ -45,7 +46,8 @@ public class SecurityConfiguration {
                 .logout(logout -> logout.clearAuthentication(true).deleteCookies().logoutUrl("/logout"))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/login", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
-                        .requestMatchers("/create-user", "/users").hasRole("ADMIN")
+                        .requestMatchers("/admin/**", "/create-user", "/users").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/channels").hasRole("TEACHER")
                         .anyRequest().authenticated())
                 .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED).maximumSessions(1))
                 .exceptionHandling(exceptions -> exceptions.accessDeniedHandler((request, response, accessDeniedException) -> {
@@ -66,7 +68,7 @@ public class SecurityConfiguration {
         //corsConfiguration.addAllowedOrigin("http://localhost:5173");
         corsConfiguration.addAllowedOriginPattern("/**");
         corsConfiguration.addAllowedHeader("Content-Type");
-        corsConfiguration.setAllowedMethods(List.of("GET", "POST", "PATCH", "PUT"));
+        corsConfiguration.setAllowedMethods(List.of("GET", "POST", "PATCH", "PUT", "DELETE"));
         corsConfiguration.setAllowCredentials(true);
         UrlBasedCorsConfigurationSource configurationSource = new UrlBasedCorsConfigurationSource();
         configurationSource.registerCorsConfiguration("/**", corsConfiguration);

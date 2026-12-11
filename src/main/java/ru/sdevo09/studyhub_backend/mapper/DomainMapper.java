@@ -18,7 +18,7 @@ public class DomainMapper {
     }
     public Note toDomain(NoteDto noteDto) {
         return new Note(null, null, noteDto.title(), noteDto.text(),
-                noteDto.emoji(), noteDto.lesson_id(), null);
+                noteDto.emoji(), noteDto.lesson_id(), null, false, false);
     }
     public Message toDomain(MessageDto messageDto) {
         return new Message(messageDto.id(), messageDto.channelId(), messageDto.priority(),

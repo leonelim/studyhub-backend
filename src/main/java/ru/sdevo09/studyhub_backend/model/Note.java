@@ -17,4 +17,6 @@ public class Note {
     private String emoji;
     private Integer lessonId;
     private Integer topicId;
+    private boolean pinned;
+    private boolean topicPinned;
 }

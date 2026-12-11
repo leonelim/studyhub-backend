@@ -11,11 +11,11 @@ import ru.sdevo09.studyhub_backend.model.User;
 public class DtoMapper {
     public NoteDto toDto(Note note) {
         return new NoteDto(note.getId(), note.getTitle(), note.getText(),
-                note.getEmoji(), note.getLessonId());
+                note.getEmoji(), note.getLessonId(), note.getTopicId(), note.isPinned(), note.isTopicPinned());
     }
     public NotePreviewDto toPreviewDto(Note note) {
         return new NotePreviewDto(note.getId(), note.getTitle(), note.getText(),
-                note.getEmoji());
+                note.getEmoji(), note.isPinned(), note.isTopicPinned());
     }
     public UserDto toDto(User user) {
         return new UserDto(user.getId(), user.getEmail(), user.getPassword(),
