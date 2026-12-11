@@ -12,6 +12,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.multipart.MultipartFile;
 import ru.sdevo09.studyhub_backend.config.UserDetailsImpl;
+import ru.sdevo09.studyhub_backend.dto.ProfileDto;
 import ru.sdevo09.studyhub_backend.dto.UserDto;
 
 @Tag(name = "Users")
@@ -23,6 +24,12 @@ public interface UserDoc {
             })
     })
     ResponseEntity<UserDto> getUser(@AuthenticationPrincipal UserDetailsImpl user);
+
+    @Operation(summary = "Get the current user's study profile",
+            description = "Returns the study form, faculty, average grade and members of the user's group when available.")
+    @ApiResponse(responseCode = "200", description = "Current user's profile")
+    @ApiResponse(responseCode = "404", description = "Profile not found", content = @Content)
+    ProfileDto getProfile(@AuthenticationPrincipal UserDetailsImpl user);
     @Operation(summary = "Change the profile picture of the user")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "Profile picture changed successfully")

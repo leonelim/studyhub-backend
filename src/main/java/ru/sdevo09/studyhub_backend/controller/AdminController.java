@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+import ru.sdevo09.studyhub_backend.controller.doc.AdminDoc;
 import ru.sdevo09.studyhub_backend.dto.CreateScheduleEntryDto;
 import ru.sdevo09.studyhub_backend.dto.CreateUserDto;
 import ru.sdevo09.studyhub_backend.model.User;
@@ -13,7 +14,7 @@ import ru.sdevo09.studyhub_backend.repository.UserRepository;
 
 @RestController
 @AllArgsConstructor
-public class AdminController {
+public class AdminController implements AdminDoc {
     private UserRepository userRepository;
     private ScheduleRepository scheduleRepository;
 
