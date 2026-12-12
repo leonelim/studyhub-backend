@@ -53,8 +53,9 @@ public class ChatController implements ChatDoc {
     }
 
     @GetMapping
-    public List<ChannelDto> getChannels(@AuthenticationPrincipal UserDetailsImpl userDetails) {
-        return messageRepository.findChannels(userDetails.getId());
+    public List<ChannelDto> getChannels(@AuthenticationPrincipal UserDetailsImpl userDetails,
+                                        @RequestParam(required = false) Boolean archived) {
+        return messageRepository.findChannels(userDetails.getId(), archived);
     }
 
     @GetMapping("/{channelId}")
@@ -104,6 +105,15 @@ public class ChatController implements ChatDoc {
     public void attachChannel(@AuthenticationPrincipal UserDetailsImpl userDetails,
                               @PathVariable int topicId, @PathVariable int channelId) {
         if (!messageRepository.attachTopic(userDetails.getId(), topicId, channelId)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+    }
+
+    @DeleteMapping("/topics/{topicId}/channels/{channelId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void detachChannel(@AuthenticationPrincipal UserDetailsImpl userDetails,
+                              @PathVariable int topicId, @PathVariable int channelId) {
+        if (!messageRepository.detachTopic(userDetails.getId(), topicId, channelId)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
     }

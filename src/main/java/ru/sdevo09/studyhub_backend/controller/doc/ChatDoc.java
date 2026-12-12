@@ -56,13 +56,19 @@ public interface ChatDoc {
     List<MessageDto> getMessages(@AuthenticationPrincipal UserDetailsImpl userDetails,
                                  @PathVariable int channelId);
 
-    @Operation(summary = "Get channels")
+    @Operation(summary = "Get channels",
+            description = "Filter by the current user's archive status. Omit archived to return all accessible channels.")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Found all channels", content = {
                     @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = ChannelDto.class))),
             })
     })
-    List<ChannelDto> getChannels(@AuthenticationPrincipal UserDetailsImpl userDetails);
+    List<ChannelDto> getChannels(@AuthenticationPrincipal UserDetailsImpl userDetails,
+                                @Parameter(description = "Use true for archived channels and false for active channels.",
+                                        examples = {
+                                                @ExampleObject(name = "Archived", value = "true"),
+                                                @ExampleObject(name = "Active", value = "false")
+                                        }) @RequestParam(required = false) Boolean archived);
 
     @Operation(summary = "Get one channel")
     @ApiResponses(value = {
@@ -119,6 +125,14 @@ public interface ChatDoc {
     @ApiResponse(responseCode = "204", description = "Channel added to the topic", content = @Content)
     @ApiResponse(responseCode = "404", description = "Channel or topic unavailable", content = @Content)
     void attachChannel(@AuthenticationPrincipal UserDetailsImpl userDetails,
+                       @Parameter(example = "2") @PathVariable int topicId,
+                       @Parameter(example = "1") @PathVariable int channelId);
+
+    @Operation(summary = "Remove a channel from a personal topic",
+            description = "Removes the association and any pin in that topic.")
+    @ApiResponse(responseCode = "204", description = "Channel removed from the topic", content = @Content)
+    @ApiResponse(responseCode = "404", description = "Channel association unavailable in this topic", content = @Content)
+    void detachChannel(@AuthenticationPrincipal UserDetailsImpl userDetails,
                        @Parameter(example = "2") @PathVariable int topicId,
                        @Parameter(example = "1") @PathVariable int channelId);
 

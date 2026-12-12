@@ -116,8 +116,8 @@ public interface NoteDoc {
     ResponseEntity<List<TopicDto>> getTopics(@AuthenticationPrincipal
                                              UserDetailsImpl userDetails);
 
-    @Operation(summary = "Move a note to a personal topic",
-            description = "Omit topicId to remove the note from its current topic.")
+    @Operation(summary = "Assign or remove a note topic",
+            description = "Pass topicId to assign the note to a topic, or omit it to remove the association. Changing or removing the topic clears its topic pin.")
     @ApiResponse(responseCode = "204", description = "Topic association updated", content = @Content)
     @ApiResponse(responseCode = "404", description = "Note or topic unavailable", content = @Content)
     void setTopic(@AuthenticationPrincipal UserDetailsImpl userDetails,
@@ -134,7 +134,8 @@ public interface NoteDoc {
                            @ExampleObject(name = "Unpin", value = "false")
                    }) @RequestParam boolean pinned);
 
-    @Operation(summary = "Pin or unpin a note within its topic")
+    @Operation(summary = "Pin or unpin a note within its topic",
+            description = "The note must already belong to this topic. This operation changes only the topic pin.")
     @ApiResponse(responseCode = "204", description = "Topic pin preference saved", content = @Content)
     @ApiResponse(responseCode = "404", description = "Note unavailable in this topic", content = @Content)
     void setTopicPinned(@AuthenticationPrincipal UserDetailsImpl userDetails,

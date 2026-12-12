@@ -32,7 +32,11 @@ public class MessageRepository {
                 .query(Integer.class).optional();
     }
 
-    public List<ChannelDto> findChannels(int userId) {
+    public List<ChannelDto> findChannels(int userId, Boolean archived) {
+        if (archived != null) {
+            return jdbcClient.sql("select * from channels_by_archive(?, ?)").params(userId, archived)
+                    .query(ChannelDto.class).list();
+        }
         return jdbcClient.sql("select * from channels_for_user(?)").param(userId).query(ChannelDto.class).list();
     }
 
@@ -65,6 +69,11 @@ public class MessageRepository {
 
     public boolean attachTopic(int userId, int topicId, int channelId) {
         return jdbcClient.sql("select attach_channel_topic(?, ?, ?)").params(userId, topicId, channelId)
+                .query(Boolean.class).single();
+    }
+
+    public boolean detachTopic(int userId, int topicId, int channelId) {
+        return jdbcClient.sql("select detach_channel_topic(?, ?, ?)").params(userId, topicId, channelId)
                 .query(Boolean.class).single();
     }
 

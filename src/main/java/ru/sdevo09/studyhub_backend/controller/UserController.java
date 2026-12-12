@@ -10,11 +10,14 @@ import org.springframework.web.server.ResponseStatusException;
 import ru.sdevo09.studyhub_backend.config.UserDetailsImpl;
 import ru.sdevo09.studyhub_backend.controller.doc.UserDoc;
 import ru.sdevo09.studyhub_backend.dto.UserDto;
+import ru.sdevo09.studyhub_backend.dto.GroupMemberDto;
 import ru.sdevo09.studyhub_backend.dto.ProfileDto;
 import ru.sdevo09.studyhub_backend.exception.NotFoundException;
 import ru.sdevo09.studyhub_backend.mapper.DtoMapper;
 import ru.sdevo09.studyhub_backend.repository.UserRepository;
 import ru.sdevo09.studyhub_backend.service.ImageStorageService;
+
+import java.util.List;
 
 @AllArgsConstructor
 @RestController
@@ -34,6 +37,11 @@ public class UserController implements UserDoc {
     public ProfileDto getProfile(@AuthenticationPrincipal UserDetailsImpl user) {
         return userRepository.findProfile(user.getId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+    }
+
+    @GetMapping("/me/group-members")
+    public List<GroupMemberDto> getGroupMembers(@AuthenticationPrincipal UserDetailsImpl user) {
+        return userRepository.findGroupMembers(user.getId());
     }
 
     @PutMapping("/picture")

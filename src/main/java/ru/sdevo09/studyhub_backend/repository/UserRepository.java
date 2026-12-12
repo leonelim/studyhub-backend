@@ -41,17 +41,18 @@ public class UserRepository {
     }
 
     public Optional<ProfileDto> findProfile(int id) {
-        var profile = jdbcClient.sql("select * from profile(?)").param(id).query((rs, rowNum) -> {
+        return jdbcClient.sql("select * from profile(?)").param(id).query((rs, rowNum) -> {
             var user = new UserDto(rs.getInt("id"), rs.getString("email"), null, rs.getString("name"),
                     rs.getString("surname"), rs.getString("middle_name"),
                     User.Role.valueOf(rs.getString("role")), rs.getString("profile_picture"));
             return new ProfileDto(user, rs.getObject("birth_date", LocalDate.class),
                     rs.getObject("group_id", Integer.class), rs.getString("group_name"),
-                    rs.getString("study_form"), rs.getString("faculty"), rs.getBigDecimal("average_grade"), List.of());
+                    rs.getString("study_form"), rs.getString("faculty"), rs.getBigDecimal("average_grade"));
         }).optional();
-        return profile.map(data -> new ProfileDto(data.user(), data.birthDate(), data.groupId(), data.groupName(),
-                data.studyForm(), data.faculty(), data.averageGrade(),
-                data.groupId() == null ? List.of() : jdbcClient.sql("select * from profile_group_members(?)")
-                        .param(data.groupId()).query(GroupMemberDto.class).list()));
+    }
+
+    public List<GroupMemberDto> findGroupMembers(int userId) {
+        return jdbcClient.sql("select * from current_group_members(?)").param(userId)
+                .query(GroupMemberDto.class).list();
     }
 }
