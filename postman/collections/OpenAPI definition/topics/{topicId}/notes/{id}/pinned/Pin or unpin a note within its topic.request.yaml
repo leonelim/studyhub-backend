@@ -1,0 +1,64 @@
+$kind: http-request
+description: The note must already belong to this topic. This operation changes only the topic pin.
+url: "{{baseUrl}}/topics/:topicId/notes/:id/pinned?pinned=true"
+method: PATCH
+headers:
+  Accept: "*/*"
+queryParams:
+  - key: pinned
+    value: "true"
+    disabled: false
+    description: Use true to pin and false to unpin.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+pathVariables:
+  - key: topicId
+    value: "2"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: id
+    value: "3"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/Pin or unpin a note within its topic.resources/examples
+order: 1000

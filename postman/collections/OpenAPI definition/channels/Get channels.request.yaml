@@ -1,8 +1,18 @@
 $kind: http-request
-url: "{{baseUrl}}/channels"
+description: Filter by the current user's archive status. Omit archived to return all accessible channels.
+url: "{{baseUrl}}/channels?archived=true"
 method: GET
 headers:
   Accept: application/json
+queryParams:
+  - key: archived
+    value: "true"
+    disabled: false
+    description: Use true for archived channels and false for active channels.
+    $type: boolean
+body:
+  type: text
+  content: ""
 settings: {}
 examples: ./.resources/Get channels.resources/examples
-order: 4000
+order: 2000

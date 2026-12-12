@@ -1,0 +1,47 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/channels/:channelId/archived?archived=true"
+method: PATCH
+headers:
+  Accept: "*/*"
+queryParams:
+  - key: archived
+    value: "true"
+    disabled: false
+    description: Use true to archive and false to unarchive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+pathVariables:
+  - key: channelId
+    value: "1"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/Archive or unarchive a channel for the current user.resources/examples
+order: 1000

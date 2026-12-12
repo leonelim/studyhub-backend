@@ -1,0 +1,12 @@
+$kind: http-request
+description: Returns an empty list when the current user has no study group.
+url: "{{baseUrl}}/users/me/group-members"
+method: GET
+headers:
+  Accept: "*/*"
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/List members of the current user's group.resources/examples
+order: 1000

@@ -1,0 +1,21 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/channels/:channelId/archived?archived=true"
+  method: PATCH
+  queryParams:
+    - key: archived
+      value: "true"
+      disabled: false
+      description: Use true to archive and false to unarchive.
+  pathVariables:
+    channelId: "1"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 404
+  statusText: Not Found
+  body:
+    type: text
+    content: ""
+order: 2000

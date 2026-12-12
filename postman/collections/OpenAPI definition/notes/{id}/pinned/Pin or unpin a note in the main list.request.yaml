@@ -1,0 +1,47 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/notes/:id/pinned?pinned=true"
+method: PATCH
+headers:
+  Accept: "*/*"
+queryParams:
+  - key: pinned
+    value: "true"
+    disabled: false
+    description: Use true to pin and false to unpin.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+pathVariables:
+  - key: id
+    value: "3"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/Pin or unpin a note in the main list.resources/examples
+order: 1000

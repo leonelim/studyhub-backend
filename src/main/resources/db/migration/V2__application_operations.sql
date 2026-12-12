@@ -334,30 +334,123 @@ $$;
 CREATE TRIGGER chat_topic_deleted INSTEAD OF DELETE ON user_chat_topics
 FOR EACH ROW EXECUTE FUNCTION remove_chat_topic();
 
-CREATE TABLE schedule_changes (
-    change_id bigserial PRIMARY KEY,
-    schedule_entry_id integer NOT NULL,
-    event text NOT NULL,
-    changed_at timestamptz NOT NULL DEFAULT current_timestamp,
-    old_entry jsonb,
-    new_entry jsonb
-);
-
-CREATE FUNCTION log_schedule_change() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE FUNCTION touch_note_for_block() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
-    IF TG_OP = 'INSERT' THEN
-        INSERT INTO schedule_changes (schedule_entry_id, event, new_entry)
-        VALUES (NEW.schedule_entry_id, TG_OP, to_jsonb(NEW));
-    ELSIF TG_OP = 'DELETE' THEN
-        INSERT INTO schedule_changes (schedule_entry_id, event, old_entry)
-        VALUES (OLD.schedule_entry_id, TG_OP, to_jsonb(OLD));
-    ELSIF NEW IS DISTINCT FROM OLD THEN
-        INSERT INTO schedule_changes (schedule_entry_id, event, old_entry, new_entry)
-        VALUES (NEW.schedule_entry_id, TG_OP, to_jsonb(OLD), to_jsonb(NEW));
+    UPDATE notes
+    SET updated_at = current_timestamp
+    WHERE note_id IN (CASE WHEN TG_OP <> 'INSERT' THEN OLD.note_id END,
+                      CASE WHEN TG_OP <> 'DELETE' THEN NEW.note_id END);
+    RETURN NULL;
+END;
+$$;
+
+CREATE TRIGGER note_block_changed AFTER INSERT OR UPDATE OR DELETE ON note_blocks
+FOR EACH ROW EXECUTE FUNCTION touch_note_for_block();
+
+CREATE OR REPLACE FUNCTION maintain_note() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    NEW.updated_at := current_timestamp;
+    IF TG_OP = 'INSERT' AND NEW.topic_id IS NULL THEN
+        NEW.topic_pinned := false;
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+CREATE FUNCTION clear_note_topic_pin() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    UPDATE notes SET topic_pinned = false WHERE note_id = NEW.note_id;
+    RETURN NULL;
+END;
+$$;
+
+CREATE TRIGGER note_topic_changed AFTER UPDATE OF topic_id ON notes
+FOR EACH ROW
+WHEN (OLD.topic_id IS DISTINCT FROM NEW.topic_id AND NEW.topic_pinned)
+EXECUTE FUNCTION clear_note_topic_pin();
+
+CREATE VIEW user_note_topics AS
+SELECT note_topic_id, user_id, title FROM note_topics;
+
+CREATE FUNCTION remove_note_topic() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    DELETE FROM note_topics WHERE note_topic_id = OLD.note_topic_id AND user_id = OLD.user_id;
+    IF FOUND THEN
+        RETURN OLD;
     END IF;
     RETURN NULL;
 END;
 $$;
 
-CREATE TRIGGER schedule_changed AFTER INSERT OR UPDATE OR DELETE ON schedule_entries
-FOR EACH ROW EXECUTE FUNCTION log_schedule_change();
+CREATE TRIGGER note_topic_deleted INSTEAD OF DELETE ON user_note_topics
+FOR EACH ROW EXECUTE FUNCTION remove_note_topic();
+
+CREATE OR REPLACE FUNCTION delete_note_topic(p_user integer, p_topic integer) RETURNS boolean LANGUAGE sql AS $$
+    WITH removed AS (
+        DELETE FROM user_note_topics WHERE note_topic_id = p_topic AND user_id = p_user RETURNING 1
+    ) SELECT EXISTS (SELECT 1 FROM removed);
+$$;
+
+ALTER TABLE chat_topic_channels
+    DROP CONSTRAINT chat_topic_channels_topic_id_fkey,
+    ADD CONSTRAINT chat_topic_channels_topic_id_fkey
+        FOREIGN KEY (topic_id) REFERENCES chat_topics (chat_topic_id) DEFERRABLE INITIALLY DEFERRED;
+
+CREATE FUNCTION clear_channel_topic_links() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    DELETE FROM chat_topic_channels WHERE topic_id = OLD.chat_topic_id;
+    RETURN NULL;
+END;
+$$;
+
+CREATE TRIGGER channel_topic_deleted AFTER DELETE ON chat_topics
+FOR EACH ROW EXECUTE FUNCTION clear_channel_topic_links();
+
+CREATE FUNCTION detach_channel_topic(p_user integer, p_topic integer, p_channel integer)
+RETURNS boolean LANGUAGE sql AS $$
+    WITH removed AS (
+        DELETE FROM chat_topic_channels c USING chat_topics t
+        WHERE c.topic_id = t.chat_topic_id AND t.user_id = p_user
+          AND t.chat_topic_id = p_topic AND c.channel_id = p_channel
+        RETURNING 1
+    ) SELECT EXISTS (SELECT 1 FROM removed);
+$$;
+
+CREATE FUNCTION channels_by_archive(p_user integer, p_archived boolean)
+RETURNS TABLE (id integer, title varchar, last_message text, name varchar, surname varchar,
+               middle_name varchar, subject varchar, archived boolean, pinned boolean)
+LANGUAGE sql STABLE AS $$
+    SELECT c.* FROM channels_for_user(p_user) c WHERE c.archived = p_archived
+    ORDER BY c.pinned DESC, c.id;
+$$;
+
+CREATE FUNCTION current_group_members(p_user integer)
+RETURNS SETOF group_members LANGUAGE sql STABLE AS $$
+    SELECT * FROM profile_group_members(student_group(p_user));
+$$;
+CREATE FUNCTION update_user_profile() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    UPDATE users
+    SET email         = NEW.email,
+        name          = NEW.name,
+        surname       = NEW.surname,
+        middle_name   = NEW.middle_name,
+        profile_picture = NEW.profile_picture,
+        birth_date    = NEW.birth_date
+    WHERE user_id = OLD.id;
+
+    IF OLD.role IN ('STUDENT', 'STUDENT_LEADER') AND NEW.group_id IS DISTINCT FROM OLD.group_id THEN
+        UPDATE students SET group_id = NEW.group_id WHERE student_id = OLD.id;
+    END IF;
+
+    IF OLD.role = 'TEACHER' AND NEW.faculty IS DISTINCT FROM OLD.faculty THEN
+        UPDATE teachers SET faculty = NEW.faculty WHERE teacher_id = OLD.id;
+    END IF;
+
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER user_profiles_update
+INSTEAD OF UPDATE ON user_profiles
+FOR EACH ROW EXECUTE FUNCTION update_user_profile();

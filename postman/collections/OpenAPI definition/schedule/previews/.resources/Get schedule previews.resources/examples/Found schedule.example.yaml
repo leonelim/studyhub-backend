@@ -1,12 +1,15 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/schedule/previews?from=1960-12-04&to=1960-12-04"
+  url: "{{baseUrl}}/schedule/previews?from=1974-11-30&to=1974-11-30"
   method: GET
   headers:
     Accept: application/json
   queryParams:
-    from: 1960-12-04
-    to: 1960-12-04
+    from: 1974-11-30
+    to: 1974-11-30
+  body:
+    type: text
+    content: ""
 response:
   statusCode: 200
   statusText: OK
@@ -17,18 +20,44 @@ response:
     content: |-
       [
         {
-          "id": 1566,
+          "id": 2803,
           "subject": "string",
           "start": "string",
           "end": "string",
-          "date": "2022-09-08"
+          "date": "1996-07-02"
         },
         {
-          "id": 153,
+          "id": 2993,
           "subject": "string",
           "start": "string",
           "end": "string",
-          "date": "1999-05-06"
+          "date": "1969-05-15"
         }
       ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "start": {
+              "type": "string"
+            },
+            "end": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        }
+      }
 order: 1000

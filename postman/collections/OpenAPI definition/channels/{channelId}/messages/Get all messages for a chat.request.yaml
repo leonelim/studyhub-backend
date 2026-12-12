@@ -1,10 +1,30 @@
 $kind: http-request
+description: ""
 url: "{{baseUrl}}/channels/:channelId/messages"
 method: GET
 headers:
   Accept: "*/*"
 pathVariables:
-  channelId: "8508"
+  - key: channelId
+    value: "9070"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
 settings: {}
 examples: ./.resources/Get all messages for a chat.resources/examples
 order: 1000

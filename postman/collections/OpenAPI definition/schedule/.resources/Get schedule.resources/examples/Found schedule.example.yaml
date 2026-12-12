@@ -1,12 +1,15 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/schedule?from=1960-12-04&to=1960-12-04"
+  url: "{{baseUrl}}/schedule?from=1974-11-30&to=1974-11-30"
   method: GET
   headers:
     Accept: application/json
   queryParams:
-    from: 1960-12-04
-    to: 1960-12-04
+    from: 1974-11-30
+    to: 1974-11-30
+  body:
+    type: text
+    content: ""
 response:
   statusCode: 200
   statusText: OK
@@ -17,7 +20,7 @@ response:
     content: |-
       [
         {
-          "id": 4948,
+          "id": 1164,
           "subject": "string",
           "start": "string",
           "end": "string",
@@ -26,49 +29,138 @@ response:
           "middleName": "string",
           "lessonType": "EXAM",
           "room": "string",
-          "subgroup": 7288,
-          "date": "1962-03-06",
+          "subgroup": 6340,
+          "date": "1978-02-22",
           "notes": [
             {
+              "id": 808,
               "title": "Повторить физику",
               "preview": "вшцфшоувупктшьшпк",
               "emoji": "🦊",
-              "ownerRole": "STUDENT"
+              "pinned": false,
+              "topicPinned": true
             },
             {
+              "id": 98,
               "title": "Повторить физику",
               "preview": "вшцфшоувупктшьшпк",
               "emoji": "🦊",
-              "ownerRole": "STUDENT"
+              "pinned": true,
+              "topicPinned": true
             }
           ]
         },
         {
-          "id": 1393,
+          "id": 9565,
           "subject": "string",
           "start": "string",
           "end": "string",
           "name": "string",
           "surname": "string",
           "middleName": "string",
-          "lessonType": "LABORATORY",
+          "lessonType": "EXAM",
           "room": "string",
-          "subgroup": 7580,
-          "date": "1993-08-16",
+          "subgroup": 460,
+          "date": "1992-02-02",
           "notes": [
             {
+              "id": 7676,
               "title": "Повторить физику",
               "preview": "вшцфшоувупктшьшпк",
               "emoji": "🦊",
-              "ownerRole": "TEACHER"
+              "pinned": true,
+              "topicPinned": false
             },
             {
+              "id": 7969,
               "title": "Повторить физику",
               "preview": "вшцфшоувупктшьшпк",
               "emoji": "🦊",
-              "ownerRole": "GROUP_LEADER"
+              "pinned": false,
+              "topicPinned": false
             }
           ]
         }
       ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "start": {
+              "type": "string"
+            },
+            "end": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "surname": {
+              "type": "string"
+            },
+            "middleName": {
+              "type": "string"
+            },
+            "lessonType": {
+              "type": "string",
+              "enum": [
+                "LESSON",
+                "PRACTICE",
+                "LABORATORY",
+                "EXAM"
+              ]
+            },
+            "room": {
+              "type": "string"
+            },
+            "subgroup": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "date": {
+              "type": "string",
+              "format": "date"
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "title": {
+                    "type": "string",
+                    "example": "Повторить физику"
+                  },
+                  "preview": {
+                    "type": "string",
+                    "example": "вшцфшоувупктшьшпк"
+                  },
+                  "emoji": {
+                    "type": "string",
+                    "example": "🦊"
+                  },
+                  "pinned": {
+                    "type": "boolean"
+                  },
+                  "topicPinned": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
 order: 1000

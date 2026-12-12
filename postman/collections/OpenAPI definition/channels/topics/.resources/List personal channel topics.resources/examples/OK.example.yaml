@@ -1,0 +1,49 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/channels/topics"
+  method: GET
+  headers:
+    Accept: "*/*"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: "*/*"
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "name": "string",
+          "chatTopicId": 4856
+        },
+        {
+          "name": "string",
+          "chatTopicId": 1884
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "chatTopicId": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 255
+            }
+          },
+          "required": [
+            "name"
+          ]
+        }
+      }
+order: 1000

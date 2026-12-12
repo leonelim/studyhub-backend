@@ -5,7 +5,10 @@ request:
   headers:
     Accept: application/json
   pathVariables:
-    id: "8508"
+    id: "9070"
+  body:
+    type: text
+    content: ""
 response:
   statusCode: 200
   statusText: OK
@@ -15,10 +18,46 @@ response:
     type: json
     content: |-
       {
-        "id": 1255,
-        "channelId": 5080,
+        "channelId": 4395,
         "priority": "LOW",
         "text": "string",
-        "sentTime": "1989-12-23T04:34:12.084Z"
+        "id": 5454,
+        "sentTime": "1993-02-16T17:48:05.764Z"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "channelId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 16384
+          },
+          "sentTime": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "channelId",
+          "priority",
+          "text"
+        ]
       }
 order: 1000

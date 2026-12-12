@@ -1,0 +1,79 @@
+$kind: http-request
+description: Requires ADMIN. The end time must be after the start time.
+url: "{{baseUrl}}/admin/schedule"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: json
+  content: |-
+    {
+      "groupId": 1,
+      "subjectId": 3,
+      "teacherId": 3,
+      "start": "10:20",
+      "end": "12:05",
+      "lessonType": "PRACTICE",
+      "room": "1-488",
+      "subgroup": 1,
+      "date": "2026-12-15"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "groupId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "subjectId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "teacherId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "start": {
+          "type": "string"
+        },
+        "end": {
+          "type": "string"
+        },
+        "lessonType": {
+          "type": "string",
+          "enum": [
+            "LESSON",
+            "PRACTICE",
+            "LABORATORY",
+            "EXAM"
+          ]
+        },
+        "room": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        "subgroup": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "date",
+        "end",
+        "groupId",
+        "lessonType",
+        "start",
+        "subjectId",
+        "teacherId"
+      ]
+    }
+settings: {}
+examples: ./.resources/Create a schedule entry.resources/examples
+order: 1000

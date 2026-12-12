@@ -5,7 +5,10 @@ request:
   headers:
     Accept: application/json
   pathVariables:
-    channelId: "8508"
+    channelId: "9070"
+  body:
+    type: text
+    content: ""
 response:
   statusCode: 200
   statusText: OK
@@ -15,12 +18,48 @@ response:
     type: json
     content: |-
       {
-        "id": 9542,
+        "id": 8244,
         "title": "string",
         "lastMessage": "string",
         "name": "string",
         "surname": "string",
         "middleName": "string",
-        "subject": "string"
+        "subject": "string",
+        "archived": true,
+        "pinned": true
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "title": {
+            "type": "string"
+          },
+          "lastMessage": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "surname": {
+            "type": "string"
+          },
+          "middleName": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "pinned": {
+            "type": "boolean"
+          }
+        }
       }
 order: 1000

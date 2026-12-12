@@ -1,18 +1,63 @@
 $kind: http-request
+description: ""
 url: "{{baseUrl}}/notes"
 method: POST
 headers:
   Content-Type: application/json
+  Accept: "*/*"
 body:
   type: json
   content: |-
     {
-      "title": "Атмосферная физика",
-      "content": "повторить вфцвфцв",
+      "title": "Physics",
+      "text": "Review the course notes.",
       "emoji": "🦊",
-      "topicDto": {
-        "id": 1
+      "lesson_id": 1
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "example": 1,
+          "format": "int32"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100,
+          "example": "физика"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 16384,
+          "example": "повторить"
+        },
+        "emoji": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10,
+          "example": "🦊"
+        },
+        "lesson_id": {
+          "type": "integer",
+          "example": 1,
+          "format": "int32"
+        },
+        "topicId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "topicPinned": {
+          "type": "boolean"
+        }
       }
     }
 settings: {}
-order: 3000
+examples: ./.resources/Create a note.resources/examples
+order: 2000

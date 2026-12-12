@@ -4,6 +4,9 @@ request:
   method: GET
   headers:
     Accept: application/json
+  body:
+    type: text
+    content: ""
 response:
   statusCode: 200
   statusText: OK
@@ -13,13 +16,63 @@ response:
     type: json
     content: |-
       {
-        "email": "tcymj8CK@LtROnRHPVA.ifnv",
-        "id": 6834,
+        "email": "1bXPMn@W.cjv",
+        "id": 6652,
         "password": "stringstring",
         "name": "string",
         "surname": "string",
         "middleName": "string",
-        "role": "TEACHER",
+        "role": "STUDENT",
         "profilePicture": "string"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "email": {
+            "type": "string",
+            "minLength": 1,
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 2147483647
+          },
+          "name": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 50
+          },
+          "surname": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 50
+          },
+          "middleName": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 50
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "STUDENT",
+              "TEACHER",
+              "STUDENT_LEADER",
+              "ADMIN"
+            ]
+          },
+          "profilePicture": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email"
+        ]
       }
 order: 1000

@@ -1,0 +1,32 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/notes/:id/blocks"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: "*/*"
+  pathVariables:
+    id: "3"
+  body:
+    type: json
+    content: |-
+      {
+        "position": 0,
+        "title": "Definitions",
+        "text": "Review the key terms.",
+        "emoji": "📚"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: "*/*"
+  body:
+    type: text
+    content: "9070"
+    $type: |-
+      {
+        "type": "integer",
+        "format": "int32"
+      }
+order: 1000

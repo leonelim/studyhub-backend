@@ -1,0 +1,21 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/notes/:id/pinned?pinned=true"
+  method: PATCH
+  queryParams:
+    - key: pinned
+      value: "true"
+      disabled: false
+      description: Use true to pin and false to unpin.
+  pathVariables:
+    id: "3"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 404
+  statusText: Not Found
+  body:
+    type: text
+    content: ""
+order: 2000

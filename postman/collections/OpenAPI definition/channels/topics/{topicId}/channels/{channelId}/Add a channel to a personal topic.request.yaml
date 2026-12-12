@@ -1,0 +1,47 @@
+$kind: http-request
+description: The topic must belong to the current user, who must have access to the channel.
+url: "{{baseUrl}}/channels/topics/:topicId/channels/:channelId"
+method: PUT
+headers:
+  Accept: "*/*"
+pathVariables:
+  - key: topicId
+    value: "2"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: channelId
+    value: "1"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/Add a channel to a personal topic.resources/examples
+order: 1000

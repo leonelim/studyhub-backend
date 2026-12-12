@@ -1,0 +1,37 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/notes/:id/pinned?pinned=true"
+  method: PATCH
+  headers:
+    Accept: "*/*"
+  queryParams:
+    - key: pinned
+      value: "true"
+      disabled: false
+      description: Use true to pin and false to unpin.
+  pathVariables:
+    id: "3"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: "*/*"
+  body:
+    type: text
+    content: |-
+      {
+        "message": "string"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+order: 3000

@@ -1,5 +1,12 @@
 $kind: http-request
+description: ""
 url: "{{baseUrl}}/topics"
 method: GET
+headers:
+  Accept: "*/*"
+body:
+  type: text
+  content: ""
 settings: {}
-order: 2000
+examples: ./.resources/Get topics.resources/examples
+order: 1000

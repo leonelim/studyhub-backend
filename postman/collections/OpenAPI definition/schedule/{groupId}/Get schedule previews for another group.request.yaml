@@ -1,13 +1,65 @@
 $kind: http-request
-url: "{{baseUrl}}/schedule/:groupId?from=1960-12-04&to=1960-12-04"
+description: ""
+url: "{{baseUrl}}/schedule/:groupId?from=1974-11-30&to=1974-11-30"
 method: GET
 headers:
   Accept: application/json
 queryParams:
-  from: 1960-12-04
-  to: 1960-12-04
+  - key: from
+    value: 1974-11-30
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: to
+    value: 1974-11-30
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
 pathVariables:
-  groupId: "8508"
+  - key: groupId
+    value: "9070"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
 settings: {}
 examples: ./.resources/Get schedule previews for another group.resources/examples
 order: 1000

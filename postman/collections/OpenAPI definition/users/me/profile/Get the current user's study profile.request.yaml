@@ -1,0 +1,12 @@
+$kind: http-request
+description: Returns the study form, faculty and average grade when available.
+url: "{{baseUrl}}/users/me/profile"
+method: GET
+headers:
+  Accept: "*/*"
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/Get the current user's study profile.resources/examples
+order: 1000

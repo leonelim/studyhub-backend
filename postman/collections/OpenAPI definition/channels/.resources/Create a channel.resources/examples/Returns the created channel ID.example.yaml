@@ -1,0 +1,29 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/channels"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: "*/*"
+  body:
+    type: json
+    content: |-
+      {
+        "groupId": 1,
+        "subjectId": 3,
+        "title": "Mathematics announcements"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: "*/*"
+  body:
+    type: text
+    content: "9070"
+    $type: |-
+      {
+        "type": "integer",
+        "format": "int32"
+      }
+order: 1000

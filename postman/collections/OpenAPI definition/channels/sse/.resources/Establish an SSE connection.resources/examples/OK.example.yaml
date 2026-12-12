@@ -4,6 +4,9 @@ request:
   method: GET
   headers:
     Accept: text/event-stream
+  body:
+    type: text
+    content: ""
 response:
   statusCode: 200
   statusText: OK
@@ -13,6 +16,16 @@ response:
     type: text
     content: |-
       {
-        "timeout": 8682
+        "timeout": 9186
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "timeout": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
       }
 order: 1000

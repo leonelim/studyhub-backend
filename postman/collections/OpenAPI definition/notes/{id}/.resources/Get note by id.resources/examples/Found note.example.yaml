@@ -5,7 +5,10 @@ request:
   headers:
     Accept: application/json
   pathVariables:
-    id: "8508"
+    id: "9070"
+  body:
+    type: text
+    content: ""
 response:
   statusCode: 200
   statusText: OK
@@ -17,14 +20,55 @@ response:
       {
         "id": 1,
         "title": "физика",
-        "content": "повторить",
+        "text": "повторить",
         "emoji": "🦊",
-        "ownerRole": "STUDENT",
         "lesson_id": 1,
-        "topicDto": {
-          "id": 5276,
-          "userId": 2200,
-          "title": "string"
+        "topicId": 7075,
+        "pinned": false,
+        "topicPinned": true
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1,
+            "format": "int32"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 100,
+            "example": "физика"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 16384,
+            "example": "повторить"
+          },
+          "emoji": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10,
+            "example": "🦊"
+          },
+          "lesson_id": {
+            "type": "integer",
+            "example": 1,
+            "format": "int32"
+          },
+          "topicId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pinned": {
+            "type": "boolean"
+          },
+          "topicPinned": {
+            "type": "boolean"
+          }
         }
       }
 order: 1000

@@ -1,0 +1,45 @@
+$kind: http-request
+description: Pass topicId to assign the note to a topic, or omit it to remove the association. Changing or removing the topic clears its topic pin.
+url: "{{baseUrl}}/notes/:id/topic?topicId=2"
+method: PUT
+headers:
+  Accept: "*/*"
+queryParams:
+  - key: topicId
+    value: "2"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      }
+pathVariables:
+  - key: id
+    value: "3"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/Assign or remove a note topic.resources/examples
+order: 1000

@@ -1,0 +1,59 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/users/me/group-members"
+  method: GET
+  headers:
+    Accept: "*/*"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: "*/*"
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "id": 8179,
+          "name": "string",
+          "surname": "string",
+          "middleName": "string",
+          "isLeader": true
+        },
+        {
+          "id": 1190,
+          "name": "string",
+          "surname": "string",
+          "middleName": "string",
+          "isLeader": true
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "name": {
+              "type": "string"
+            },
+            "surname": {
+              "type": "string"
+            },
+            "middleName": {
+              "type": "string"
+            },
+            "isLeader": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+order: 1000

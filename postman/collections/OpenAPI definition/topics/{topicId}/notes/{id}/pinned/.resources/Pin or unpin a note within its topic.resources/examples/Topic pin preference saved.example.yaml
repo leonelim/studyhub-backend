@@ -1,0 +1,22 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/topics/:topicId/notes/:id/pinned?pinned=true"
+  method: PATCH
+  queryParams:
+    - key: pinned
+      value: "true"
+      disabled: false
+      description: Use true to pin and false to unpin.
+  pathVariables:
+    topicId: "2"
+    id: "3"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

@@ -1,13 +1,29 @@
 $kind: http-request
+description: ""
 url: "{{baseUrl}}/users/picture"
 method: PUT
 headers:
   Content-Type: application/json
+  Accept: "*/*"
 body:
   type: json
   content: |-
     {
       "file": "string"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "File",
+          "format": "binary"
+        }
+      },
+      "required": [
+        "file"
+      ]
     }
 settings: {}
 examples: ./.resources/Change the profile picture of the user.resources/examples

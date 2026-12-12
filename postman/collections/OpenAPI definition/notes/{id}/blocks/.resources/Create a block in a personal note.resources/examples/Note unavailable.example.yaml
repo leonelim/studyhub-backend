@@ -1,0 +1,24 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/notes/:id/blocks"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    id: "3"
+  body:
+    type: json
+    content: |-
+      {
+        "position": 0,
+        "title": "Definitions",
+        "text": "Review the key terms.",
+        "emoji": "📚"
+      }
+response:
+  statusCode: 404
+  statusText: Not Found
+  body:
+    type: text
+    content: ""
+order: 2000

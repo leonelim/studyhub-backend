@@ -24,4 +24,18 @@ response:
         "userId": 2,
         "expiresAt": "2026-12-02T15:38:28.156461645"
       }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
 order: 1000

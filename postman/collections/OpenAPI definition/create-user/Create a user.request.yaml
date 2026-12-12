@@ -1,0 +1,86 @@
+$kind: http-request
+description: Requires ADMIN. Provide groupId for STUDENT and STUDENT_LEADER, or faculty for a teacher profile when known.
+url: "{{baseUrl}}/create-user"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: json
+  content: |-
+    {
+      "email": "leader@example.com",
+      "password": "example-password",
+      "name": "Ivan",
+      "surname": "Petrov",
+      "role": "STUDENT_LEADER",
+      "groupId": 1,
+      "startYear": 2026,
+      "birthDate": "2007-04-12"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100,
+          "format": "email"
+        },
+        "password": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 255
+        },
+        "name": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 50
+        },
+        "surname": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 50
+        },
+        "middleName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 50
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "STUDENT",
+            "TEACHER",
+            "STUDENT_LEADER",
+            "ADMIN"
+          ]
+        },
+        "birthDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "groupId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "startYear": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "faculty": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 50
+        }
+      },
+      "required": [
+        "email",
+        "password",
+        "role"
+      ]
+    }
+settings: {}
+examples: ./.resources/Create a user.resources/examples
+order: 1000

@@ -1,0 +1,34 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/users"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: "*/*"
+  body:
+    type: json
+    content: |-
+      {
+        "email": "leader@example.com",
+        "password": "example-password",
+        "name": "Ivan",
+        "surname": "Petrov",
+        "role": "STUDENT_LEADER",
+        "groupId": 1,
+        "startYear": 2026,
+        "birthDate": "2007-04-12"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: "*/*"
+  body:
+    type: text
+    content: "9070"
+    $type: |-
+      {
+        "type": "integer",
+        "format": "int32"
+      }
+order: 1000

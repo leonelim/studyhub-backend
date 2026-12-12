@@ -1,0 +1,74 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/notes/:id/blocks"
+  method: GET
+  headers:
+    Accept: "*/*"
+  pathVariables:
+    id: "3"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: "*/*"
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "position": 9879,
+          "text": "string",
+          "title": "string",
+          "id": 7078,
+          "emoji": "str"
+        },
+        {
+          "position": 9280,
+          "text": "string",
+          "title": "string",
+          "id": 6146,
+          "emoji": "str"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "position": {
+              "type": "integer",
+              "minimum": 0,
+              "format": "int32"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 100
+            },
+            "text": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 16384
+            },
+            "emoji": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 10
+            }
+          },
+          "required": [
+            "position",
+            "text",
+            "title"
+          ]
+        }
+      }
+order: 1000

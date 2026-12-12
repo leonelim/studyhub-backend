@@ -1,0 +1,26 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/users"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "email": "leader@example.com",
+        "password": "example-password",
+        "name": "Ivan",
+        "surname": "Petrov",
+        "role": "STUDENT_LEADER",
+        "groupId": 1,
+        "startYear": 2026,
+        "birthDate": "2007-04-12"
+      }
+response:
+  statusCode: 409
+  statusText: Conflict
+  body:
+    type: text
+    content: ""
+order: 3000

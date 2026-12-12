@@ -5,7 +5,10 @@ request:
   headers:
     Accept: "*/*"
   pathVariables:
-    channelId: "8508"
+    channelId: "9070"
+  body:
+    type: text
+    content: ""
 response:
   statusCode: 200
   statusText: OK
@@ -16,18 +19,57 @@ response:
     content: |-
       [
         {
-          "id": 275,
-          "channelId": 3470,
+          "channelId": 2513,
           "priority": "LOW",
           "text": "string",
-          "sentTime": "1969-07-29T23:49:24.060Z"
+          "id": 7151,
+          "sentTime": "2012-07-17T07:12:24.945Z"
         },
         {
-          "id": 6307,
-          "channelId": 3834,
-          "priority": "HIGH",
+          "channelId": 1694,
+          "priority": "MEDIUM",
           "text": "string",
-          "sentTime": "1953-12-23T19:05:45.387Z"
+          "id": 491,
+          "sentTime": "1987-01-22T17:47:24.217Z"
         }
       ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "channelId": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "LOW",
+                "MEDIUM",
+                "HIGH"
+              ]
+            },
+            "text": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 16384
+            },
+            "sentTime": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "channelId",
+            "priority",
+            "text"
+          ]
+        }
+      }
 order: 1000

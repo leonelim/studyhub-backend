@@ -1,0 +1,42 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/schedule"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: "*/*"
+  body:
+    type: json
+    content: |-
+      {
+        "groupId": 1,
+        "subjectId": 3,
+        "teacherId": 3,
+        "start": "10:20",
+        "end": "12:05",
+        "lessonType": "PRACTICE",
+        "room": "1-488",
+        "subgroup": 1,
+        "date": "2026-12-15"
+      }
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: "*/*"
+  body:
+    type: text
+    content: |-
+      {
+        "message": "string"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+order: 4000

@@ -1,0 +1,54 @@
+$kind: http-request
+description: Only the channel's teacher and the leader of the channel's group can send messages.
+url: "{{baseUrl}}/channels/messages"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: json
+  content: |-
+    {
+      "channelId": 1,
+      "priority": "LOW",
+      "text": "hello"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "channelId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 16384
+        },
+        "sentTime": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "channelId",
+        "priority",
+        "text"
+      ]
+    }
+settings: {}
+examples: ./.resources/Send a message to a channel.resources/examples
+order: 1000

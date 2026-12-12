@@ -4,6 +4,9 @@ request:
   method: GET
   headers:
     Accept: application/json
+  body:
+    type: text
+    content: ""
 response:
   statusCode: 200
   statusText: OK
@@ -14,16 +17,51 @@ response:
     content: |-
       [
         {
+          "id": 7398,
           "title": "Повторить физику",
           "preview": "вшцфшоувупктшьшпк",
           "emoji": "🦊",
-          "ownerRole": "STUDENT"
+          "pinned": true,
+          "topicPinned": false
         },
         {
+          "id": 1972,
           "title": "Повторить физику",
           "preview": "вшцфшоувупктшьшпк",
           "emoji": "🦊",
-          "ownerRole": "TEACHER"
+          "pinned": true,
+          "topicPinned": false
         }
       ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "title": {
+              "type": "string",
+              "example": "Повторить физику"
+            },
+            "preview": {
+              "type": "string",
+              "example": "вшцфшоувупктшьшпк"
+            },
+            "emoji": {
+              "type": "string",
+              "example": "🦊"
+            },
+            "pinned": {
+              "type": "boolean"
+            },
+            "topicPinned": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
 order: 1000

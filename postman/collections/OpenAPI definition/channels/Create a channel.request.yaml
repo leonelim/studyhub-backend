@@ -1,0 +1,42 @@
+$kind: http-request
+description: Requires TEACHER. The current user becomes the channel's teacher.
+url: "{{baseUrl}}/channels"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: json
+  content: |-
+    {
+      "groupId": 1,
+      "subjectId": 3,
+      "title": "Mathematics announcements"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "groupId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "subjectId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "groupId",
+        "subjectId",
+        "title"
+      ]
+    }
+settings: {}
+examples: ./.resources/Create a channel.resources/examples
+order: 3000

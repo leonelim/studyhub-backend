@@ -1,11 +1,47 @@
 $kind: http-request
-url: "{{baseUrl}}/schedule/previews?from=1960-12-04&to=1960-12-04"
+description: ""
+url: "{{baseUrl}}/schedule/previews?from=1974-11-30&to=1974-11-30"
 method: GET
 headers:
   Accept: application/json
 queryParams:
-  from: 1960-12-04
-  to: 1960-12-04
+  - key: from
+    value: 1974-11-30
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: to
+    value: 1974-11-30
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
 settings: {}
 examples: ./.resources/Get schedule previews.resources/examples
 order: 1000
