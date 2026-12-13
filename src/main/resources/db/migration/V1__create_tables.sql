@@ -19,24 +19,27 @@ CREATE TABLE groups (
     name varchar(30) not null,
     faculty varchar(100) not null,
     program varchar(100) not null,
-    study_form varchar(100) not null
+    study_form varchar(100) not null,
+    start_year integer not null
 );
 
 CREATE TABLE subjects (
     subject_id serial PRIMARY KEY,
-    name varchar(50) not null
+    name varchar(50) not null,
+    semester smallint not null check (semester >= 1 and semester <= 8)
 );
 
 CREATE TABLE teachers (
-    teacher_id integer PRIMARY KEY REFERENCES users (user_id),
+    teacher_id serial primary key,
+    user_id integer references users (user_id),
     faculty varchar(50) not null
 );
 
 CREATE TABLE students (
-    student_id integer PRIMARY KEY REFERENCES users (user_id),
+    student_id serial primary key,
+    user_id integer references users (user_id),
     group_id integer REFERENCES groups (group_id) not null,
-    is_leader boolean DEFAULT false not null,
-    start_year integer not null
+    is_leader boolean DEFAULT false not null
 );
 
 CREATE TABLE schedule_entries (
@@ -53,11 +56,10 @@ CREATE TABLE schedule_entries (
 );
 
 CREATE TABLE academic_grades (
+    academic_grade_id serial primary key,
     student_id integer REFERENCES students (student_id),
-    semester integer,
     subject_id integer REFERENCES subjects (subject_id),
-    grade smallint NOT NULL CHECK (grade BETWEEN 2 AND 5),
-    PRIMARY KEY (student_id, semester, subject_id)
+    grade smallint NOT NULL CHECK (grade BETWEEN 2 AND 5)
 );
 
 CREATE TABLE note_topics (
