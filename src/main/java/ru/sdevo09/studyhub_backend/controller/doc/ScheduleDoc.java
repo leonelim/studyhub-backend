@@ -49,4 +49,14 @@ public interface ScheduleDoc {
                                                               @PathVariable int groupId,
                                                               @RequestParam LocalDate from,
                                                               @RequestParam LocalDate to);
+    @Operation(summary = "Get schedule previews for another group")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Found schedule", content = {
+                    @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = ScheduleEntryDto.class)))
+            })
+    })
+    ResponseEntity<List<ScheduleEntryDto>> getEntriesForGroupName(@AuthenticationPrincipal UserDetailsImpl userDetails,
+                                                                  @RequestParam String name,
+                                                                  @RequestParam LocalDate from,
+                                                                  @RequestParam LocalDate to);
 }

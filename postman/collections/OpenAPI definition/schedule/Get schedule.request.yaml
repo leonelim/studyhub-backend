@@ -1,12 +1,12 @@
 $kind: http-request
 description: ""
-url: "{{baseUrl}}/schedule?from=1974-11-30&to=1974-11-30"
+url: "{{baseUrl}}/schedule?from=1970-02-25&to=1970-02-25"
 method: GET
 headers:
   Accept: application/json
 queryParams:
   - key: from
-    value: 1974-11-30
+    value: 1970-02-25
     disabled: false
     description: ""
     $type: |-
@@ -23,7 +23,7 @@ queryParams:
         ]
       }
   - key: to
-    value: 1974-11-30
+    value: 1970-02-25
     disabled: false
     description: ""
     $type: |-

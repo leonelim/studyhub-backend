@@ -1,12 +1,12 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/schedule/previews?from=1974-11-30&to=1974-11-30"
+  url: "{{baseUrl}}/schedule/previews?from=1970-02-25&to=1970-02-25"
   method: GET
   headers:
     Accept: "*/*"
   queryParams:
-    from: 1974-11-30
-    to: 1974-11-30
+    from: 1970-02-25
+    to: 1970-02-25
   body:
     type: text
     content: ""

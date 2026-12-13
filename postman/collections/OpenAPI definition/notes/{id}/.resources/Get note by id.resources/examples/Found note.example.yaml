@@ -5,7 +5,7 @@ request:
   headers:
     Accept: application/json
   pathVariables:
-    id: "9070"
+    id: "7840"
   body:
     type: text
     content: ""
@@ -23,9 +23,9 @@ response:
         "text": "повторить",
         "emoji": "🦊",
         "lesson_id": 1,
-        "topicId": 7075,
+        "topicId": 4161,
         "pinned": false,
-        "topicPinned": true
+        "topicPinned": false
       }
     $type: |-
       {

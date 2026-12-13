@@ -17,7 +17,7 @@ response:
     content: |-
       [
         {
-          "id": 7398,
+          "id": 8999,
           "title": "Повторить физику",
           "preview": "вшцфшоувупктшьшпк",
           "emoji": "🦊",
@@ -25,12 +25,12 @@ response:
           "topicPinned": false
         },
         {
-          "id": 1972,
+          "id": 4299,
           "title": "Повторить физику",
           "preview": "вшцфшоувупктшьшпк",
           "emoji": "🦊",
-          "pinned": true,
-          "topicPinned": false
+          "pinned": false,
+          "topicPinned": true
         }
       ]
     $type: |-

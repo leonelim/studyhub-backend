@@ -5,13 +5,13 @@
 # This file is declarative metadata and does not execute workflows by itself.
 workflows:
   syncSpecToCollection:
-    - spec: ../postman/specs/OpenAPI definition-12/index.json
+    - spec: ../postman/specs/OpenAPI definition-13/index.json
       collection: ../postman/collections/OpenAPI definition
       options:
         syncExamples: false
         deleteOrphanedRequests: false
   syncCollectionToSpec:
-    - spec: ../postman/specs/OpenAPI definition-12/index.json
+    - spec: ../postman/specs/OpenAPI definition-13/index.json
       collection: ../postman/collections/OpenAPI definition
       options:
         syncExamples: false

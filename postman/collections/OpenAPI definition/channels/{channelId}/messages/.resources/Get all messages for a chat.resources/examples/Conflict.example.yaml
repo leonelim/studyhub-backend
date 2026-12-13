@@ -5,7 +5,7 @@ request:
   headers:
     Accept: "*/*"
   pathVariables:
-    channelId: "9070"
+    channelId: "7840"
   body:
     type: text
     content: ""

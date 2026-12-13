@@ -5,7 +5,7 @@ request:
   headers:
     Accept: application/json
   pathVariables:
-    id: "9070"
+    id: "7840"
   body:
     type: text
     content: ""
@@ -18,11 +18,11 @@ response:
     type: json
     content: |-
       {
-        "channelId": 4395,
-        "priority": "LOW",
+        "channelId": 4285,
+        "priority": "MEDIUM",
         "text": "string",
-        "id": 5454,
-        "sentTime": "1993-02-16T17:48:05.764Z"
+        "id": 615,
+        "sentTime": "1978-11-10T09:51:17.616Z"
       }
     $type: |-
       {

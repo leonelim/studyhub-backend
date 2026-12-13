@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.net.URI;
+import java.time.LocalDate;
 
 @Getter
 @Setter
@@ -23,4 +24,5 @@ public class User {
     public enum Role {
         STUDENT, TEACHER, STUDENT_LEADER, ADMIN
     }
+    private LocalDate birthdate;
 }

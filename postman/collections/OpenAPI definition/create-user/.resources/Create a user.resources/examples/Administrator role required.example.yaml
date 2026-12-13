@@ -14,7 +14,6 @@ request:
         "surname": "Petrov",
         "role": "STUDENT_LEADER",
         "groupId": 1,
-        "startYear": 2026,
         "birthDate": "2007-04-12"
       }
 response:

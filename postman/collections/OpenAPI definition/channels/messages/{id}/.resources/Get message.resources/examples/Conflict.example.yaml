@@ -5,7 +5,7 @@ request:
   headers:
     Accept: "*/*"
   pathVariables:
-    id: "9070"
+    id: "7840"
   body:
     type: text
     content: ""

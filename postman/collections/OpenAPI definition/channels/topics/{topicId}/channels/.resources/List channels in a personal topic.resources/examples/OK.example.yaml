@@ -19,7 +19,7 @@ response:
     content: |-
       [
         {
-          "id": 898,
+          "id": 213,
           "title": "string",
           "lastMessage": "string",
           "name": "string",
@@ -30,7 +30,7 @@ response:
           "pinned": true
         },
         {
-          "id": 5329,
+          "id": 4051,
           "title": "string",
           "lastMessage": "string",
           "name": "string",
@@ -38,7 +38,7 @@ response:
           "middleName": "string",
           "subject": "string",
           "archived": false,
-          "pinned": true
+          "pinned": false
         }
       ]
     $type: |-

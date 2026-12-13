@@ -23,7 +23,7 @@ response:
     Content-Type: "*/*"
   body:
     type: text
-    content: "9070"
+    content: "7840"
     $type: |-
       {
         "type": "integer",

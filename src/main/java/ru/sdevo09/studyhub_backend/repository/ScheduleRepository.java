@@ -51,6 +51,33 @@ public class ScheduleRepository {
         }
         return lessons;
     }
+    public List<ScheduleEntryDto> findEntriesBetweenName(int userId, String name, LocalDate from, LocalDate to) {
+        var lessons = jdbcClient.sql("select * from schedule_between_name(?, ?, ?)")
+                .params(name, from, to)
+                .query((rs, rowNum) -> {
+                    var dto = new ScheduleEntryDto(
+                            rs.getInt("id"),
+                            rs.getString("subject"),
+                            rs.getObject("start", LocalTime.class),
+                            rs.getObject("end", LocalTime.class),
+                            rs.getString("name"),
+                            rs.getString("surname"),
+                            rs.getString("middle_name"),
+                            ScheduleEntry.LessonType.valueOf(rs.getString("lesson_type")),
+                            rs.getString("room"),
+                            rs.getObject("subgroup", Integer.class),
+                            rs.getObject("date", LocalDate.class),
+                            null
+                    );
+                    return dto;
+                })
+                .list();
+
+        for (var lesson : lessons) {
+            lesson.setNotes(noteRepository.findPreviewByLessonId(userId, lesson.getId()));
+        }
+        return lessons;
+    }
     public List<ScheduleEntryPreviewDto> findPreviewEntriesBetween(int groupId, LocalDate from, LocalDate to) {
         return jdbcClient.sql("select * from schedule_between(?, ?, ?)").params(groupId, from, to)
                 .query(ScheduleEntryPreviewDto.class).list();

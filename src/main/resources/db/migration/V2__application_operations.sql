@@ -114,6 +114,15 @@ RETURNS SETOF schedule_details LANGUAGE sql STABLE AS $$
     ORDER BY date, start, id;
 $$;
 
+CREATE FUNCTION schedule_between_name(p_group text, p_from date, p_to date)
+RETURNS SETOF schedule_details LANGUAGE sql STABLE AS $$
+    SELECT schedule_details.*
+    FROM schedule_details
+    JOIN groups on groups.name = p_group
+    WHERE date BETWEEN p_from AND p_to
+    ORDER BY date, start, id;
+$$;
+
 CREATE FUNCTION note_previews(p_user integer, p_topic integer DEFAULT NULL, p_lesson integer DEFAULT NULL)
 RETURNS TABLE (id integer, title varchar, text text, preview text, emoji varchar, pinned boolean, topic_pinned boolean)
 LANGUAGE sql STABLE AS $$

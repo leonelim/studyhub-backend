@@ -20,7 +20,7 @@ public class DtoMapper {
     public UserDto toDto(User user) {
         return new UserDto(user.getId(), user.getEmail(), user.getPassword(),
                 user.getName(), user.getSurname(), user.getMiddleName(),
-                user.getRole(), user.getProfilePicture());
+                user.getRole(), user.getProfilePicture(), user.getBirthdate());
     }
     public MessageDto toDto(Message message) {
         return new MessageDto(message.id(), message.channelId(), message.priority(), message.text(), message.sentTime());

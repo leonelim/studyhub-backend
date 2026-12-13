@@ -6,7 +6,7 @@ headers:
   Accept: application/json
 pathVariables:
   - key: id
-    value: "9070"
+    value: "7840"
     disabled: false
     description: ""
     $type: |-

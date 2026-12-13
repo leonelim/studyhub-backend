@@ -1,12 +1,12 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/schedule?from=1974-11-30&to=1974-11-30"
+  url: "{{baseUrl}}/schedule?from=1970-02-25&to=1970-02-25"
   method: GET
   headers:
     Accept: application/json
   queryParams:
-    from: 1974-11-30
-    to: 1974-11-30
+    from: 1970-02-25
+    to: 1970-02-25
   body:
     type: text
     content: ""
@@ -20,28 +20,28 @@ response:
     content: |-
       [
         {
-          "id": 1164,
+          "id": 3141,
           "subject": "string",
           "start": "string",
           "end": "string",
           "name": "string",
           "surname": "string",
           "middleName": "string",
-          "lessonType": "EXAM",
+          "lessonType": "LABORATORY",
           "room": "string",
-          "subgroup": 6340,
-          "date": "1978-02-22",
+          "subgroup": 1860,
+          "date": "1988-06-22",
           "notes": [
             {
-              "id": 808,
+              "id": 6286,
               "title": "Повторить физику",
               "preview": "вшцфшоувупктшьшпк",
               "emoji": "🦊",
               "pinned": false,
-              "topicPinned": true
+              "topicPinned": false
             },
             {
-              "id": 98,
+              "id": 8499,
               "title": "Повторить физику",
               "preview": "вшцфшоувупктшьшпк",
               "emoji": "🦊",
@@ -51,33 +51,33 @@ response:
           ]
         },
         {
-          "id": 9565,
+          "id": 9760,
           "subject": "string",
           "start": "string",
           "end": "string",
           "name": "string",
           "surname": "string",
           "middleName": "string",
-          "lessonType": "EXAM",
+          "lessonType": "LESSON",
           "room": "string",
-          "subgroup": 460,
-          "date": "1992-02-02",
+          "subgroup": 6895,
+          "date": "1980-05-11",
           "notes": [
             {
-              "id": 7676,
+              "id": 5765,
               "title": "Повторить физику",
               "preview": "вшцфшоувупктшьшпк",
               "emoji": "🦊",
               "pinned": true,
-              "topicPinned": false
+              "topicPinned": true
             },
             {
-              "id": 7969,
+              "id": 9378,
               "title": "Повторить физику",
               "preview": "вшцфшоувупктшьшпк",
               "emoji": "🦊",
               "pinned": false,
-              "topicPinned": false
+              "topicPinned": true
             }
           ]
         }

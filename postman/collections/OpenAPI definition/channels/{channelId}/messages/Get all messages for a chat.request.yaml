@@ -6,7 +6,7 @@ headers:
   Accept: "*/*"
 pathVariables:
   - key: channelId
-    value: "9070"
+    value: "7840"
     disabled: false
     description: ""
     $type: |-

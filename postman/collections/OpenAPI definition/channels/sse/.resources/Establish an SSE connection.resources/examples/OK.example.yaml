@@ -16,7 +16,7 @@ response:
     type: text
     content: |-
       {
-        "timeout": 9186
+        "timeout": 6289
       }
     $type: |-
       {

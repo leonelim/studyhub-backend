@@ -44,9 +44,10 @@ public class UserRepository {
         return jdbcClient.sql("select * from profile(?)").param(id).query((rs, rowNum) -> {
             var user = new UserDto(rs.getInt("id"), rs.getString("email"), null, rs.getString("name"),
                     rs.getString("surname"), rs.getString("middle_name"),
-                    User.Role.valueOf(rs.getString("role")), rs.getString("profile_picture"));
-            return new ProfileDto(user, rs.getObject("birth_date", LocalDate.class),
-                    rs.getObject("group_id", Integer.class), rs.getString("group_name"),
+                    User.Role.valueOf(rs.getString("role")), rs.getString("profile_picture"),
+                    rs.getObject("birth_date", LocalDate.class));
+            return new ProfileDto(user,
+                    rs.getString("group_name"),
                     rs.getString("study_form"), rs.getString("faculty"), rs.getBigDecimal("average_grade"));
         }).optional();
     }

@@ -48,6 +48,7 @@ public class SecurityConfiguration {
                         .requestMatchers("/login", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                         .requestMatchers("/admin/**", "/create-user", "/users").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/channels").hasRole("TEACHER")
+                        .requestMatchers("/users/me/group-members", "/users/me/profile").hasAnyRole("STUDENT", "STUDENT_LEADER")
                         .anyRequest().authenticated())
                 .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED).maximumSessions(1))
                 .exceptionHandling(exceptions -> exceptions.accessDeniedHandler((request, response, accessDeniedException) -> {

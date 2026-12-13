@@ -17,8 +17,8 @@ response:
     content: |-
       {
         "user": {
-          "email": "UbqpDE@R.kri",
-          "id": 672,
+          "email": "FWwTQhZhxp2V@pmpqhTbAipd.izpu",
+          "id": 2221,
           "password": "stringstring",
           "name": "string",
           "surname": "string",
@@ -26,12 +26,12 @@ response:
           "role": "TEACHER",
           "profilePicture": "string"
         },
-        "birthDate": "1949-11-20",
-        "groupId": 5177,
+        "birthDate": "1949-08-05",
+        "groupId": 5962,
         "groupName": "string",
         "studyForm": "string",
         "faculty": "string",
-        "averageGrade": 7290.937906697056
+        "averageGrade": 5224.047445505412
       }
     $type: |-
       {

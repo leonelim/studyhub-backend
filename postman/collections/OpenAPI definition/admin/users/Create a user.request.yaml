@@ -1,5 +1,5 @@
 $kind: http-request
-description: Requires ADMIN. Provide groupId for STUDENT and STUDENT_LEADER, or faculty for a teacher profile when known.
+description: Requires ADMIN. Provide birthDate for every user and groupId for STUDENT or STUDENT_LEADER. The enrollment year is stored on the group.
 url: "{{baseUrl}}/admin/users"
 method: POST
 headers:
@@ -15,7 +15,6 @@ body:
       "surname": "Petrov",
       "role": "STUDENT_LEADER",
       "groupId": 1,
-      "startYear": 2026,
       "birthDate": "2007-04-12"
     }
   $type: |-
@@ -65,10 +64,6 @@ body:
           "type": "integer",
           "format": "int32"
         },
-        "startYear": {
-          "type": "integer",
-          "format": "int32"
-        },
         "faculty": {
           "type": "string",
           "minLength": 0,
@@ -76,6 +71,7 @@ body:
         }
       },
       "required": [
+        "birthDate",
         "email",
         "password",
         "role"

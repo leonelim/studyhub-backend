@@ -5,6 +5,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import ru.sdevo09.studyhub_backend.model.User;
 
+import java.time.LocalDate;
+
 public record UserDto(Integer id,
                       @Email
                       @NotBlank
@@ -14,4 +16,5 @@ public record UserDto(Integer id,
                       @Size(max = 50) String surname,
                       @Size(max = 50) String middleName,
                       User.Role role,
-                      String profilePicture) {}
+                      String profilePicture,
+                      LocalDate birthday) {}

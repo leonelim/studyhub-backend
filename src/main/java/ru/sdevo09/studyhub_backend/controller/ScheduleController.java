@@ -29,6 +29,14 @@ public class ScheduleController implements ScheduleDoc {
                 .map(groupId -> ResponseEntity.ok(scheduleRepository.findEntriesBetween(userDetails.getId(), groupId, from, to)))
                 .orElseGet(() -> ResponseEntity.badRequest().build());
     }
+    @GetMapping(params = "name")
+    public ResponseEntity<List<ScheduleEntryDto>> getEntriesForGroupName(@AuthenticationPrincipal UserDetailsImpl userDetails,
+                                                                         @RequestParam String name,
+                                                                         @RequestParam LocalDate from,
+                                                                         @RequestParam LocalDate to) {
+        return ResponseEntity.ok(scheduleRepository.findEntriesBetweenName(userDetails.getId(), name, from, to));
+    }
+
     @GetMapping("/previews")
     public ResponseEntity<List<ScheduleEntryPreviewDto>> getPreviews(@AuthenticationPrincipal UserDetailsImpl userDetails,
                                                               @RequestParam LocalDate from,

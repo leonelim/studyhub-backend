@@ -5,7 +5,7 @@ request:
   headers:
     Accept: application/json
   pathVariables:
-    channelId: "9070"
+    channelId: "7840"
   body:
     type: text
     content: ""
@@ -18,14 +18,14 @@ response:
     type: json
     content: |-
       {
-        "id": 8244,
+        "id": 5663,
         "title": "string",
         "lastMessage": "string",
         "name": "string",
         "surname": "string",
         "middleName": "string",
         "subject": "string",
-        "archived": true,
+        "archived": false,
         "pinned": true
       }
     $type: |-

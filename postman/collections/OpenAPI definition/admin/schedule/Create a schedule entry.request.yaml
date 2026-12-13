@@ -1,5 +1,5 @@
 $kind: http-request
-description: Requires ADMIN. The end time must be after the start time.
+description: Requires ADMIN. Use teachers.teacher_id for teacherId. The end time must be after the start time.
 url: "{{baseUrl}}/admin/schedule"
 method: POST
 headers:
@@ -11,7 +11,7 @@ body:
     {
       "groupId": 1,
       "subjectId": 3,
-      "teacherId": 3,
+      "teacherId": 1,
       "start": "10:20",
       "end": "12:05",
       "lessonType": "PRACTICE",

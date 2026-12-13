@@ -10,7 +10,7 @@ request:
       {
         "groupId": 1,
         "subjectId": 3,
-        "teacherId": 3,
+        "teacherId": 1,
         "start": "10:20",
         "end": "12:05",
         "lessonType": "PRACTICE",
