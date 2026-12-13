@@ -45,6 +45,8 @@ public class SecurityConfiguration {
                 .httpBasic(Customizer.withDefaults())
                 .logout(logout -> logout.clearAuthentication(true).deleteCookies().logoutUrl("/logout"))
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        .requestMatchers("/front.html").permitAll()
                         .requestMatchers("/login", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                         .requestMatchers("/admin/**", "/create-user", "/users").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/channels").hasRole("TEACHER")
@@ -66,10 +68,9 @@ public class SecurityConfiguration {
     @Bean
     CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration corsConfiguration = new CorsConfiguration();
-        //corsConfiguration.addAllowedOrigin("http://localhost:5173");
-        corsConfiguration.addAllowedOriginPattern("/**");
+        corsConfiguration.addAllowedOrigin("http://localhost:8080");
         corsConfiguration.addAllowedHeader("Content-Type");
-        corsConfiguration.setAllowedMethods(List.of("GET", "POST", "PATCH", "PUT", "DELETE"));
+        corsConfiguration.setAllowedMethods(List.of("GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"));
         corsConfiguration.setAllowCredentials(true);
         UrlBasedCorsConfigurationSource configurationSource = new UrlBasedCorsConfigurationSource();
         configurationSource.registerCorsConfiguration("/**", corsConfiguration);

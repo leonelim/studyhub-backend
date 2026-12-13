@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 400px;
+            margin: 80px auto;
+            padding: 20px;
+        }
+        label { display: block; margin-top: 10px; }
+        input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+        button { margin-top: 15px; padding: 10px 20px; cursor: pointer; }
+        #result { margin-top: 20px; font-size: 18px; color: #2a7a2a; }
+        #error { margin-top: 20px; font-size: 16px; color: #b00; }
+    </style>
+</head>
+<body>
+
+<h2>Вход</h2>
+
+<form id="loginForm">
+    <label>Email:
+        <input type="email" id="email" value="student@gmail.com" required>
+    </label>
+    <label>Пароль:
+        <input type="password" id="password" value="12345678" required>
+    </label>
+    <button type="submit">Войти</button>
+</form>
+
+<div id="result"></div>
+<div id="error"></div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const resultEl = document.getElementById('result');
+    const errorEl = document.getElementById('error');
+    resultEl.textContent = '';
+    errorEl.textContent = '';
+
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    try {
+        const loginResp = await fetch('http://localhost:8080/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include', // чтобы сохранить cookies/сессию
+            body: JSON.stringify({ email, password })
+        });
+
+        if (loginResp.status !== 200) {
+            errorEl.textContent = 'Ошибка входа: ' + loginResp.status;
+            return;
+        }
+
+        const meResp = await fetch('http://localhost:8080/users/me', {
+            method: 'GET',
+            credentials: 'include'
+        });
+
+        if (!meResp.ok) {
+            errorEl.textContent = 'Ошибка получения пользователя: ' + meResp.status;
+            return;
+        }
+
+        const user = await meResp.json();
+
+        const name = (user.name || '').toLowerCase();
+        const surname = (user.surname || '').toLowerCase();
+        const role = user.role || '';
+
+        resultEl.textContent = `добрый день, ${name} ${surname}, ${role}`;
+    } catch (err) {
+        errorEl.textContent = 'Ошибка сети: ' + err.message;
+    }
+});
+</script>
+
+</body>
+</html>
