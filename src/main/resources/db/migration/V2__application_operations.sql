@@ -1,18 +1,20 @@
 CREATE UNIQUE INDEX users_email_unique ON users (email);
+CREATE UNIQUE INDEX students_user_id_unique ON students (user_id);
+CREATE UNIQUE INDEX teachers_user_id_unique ON teachers (user_id);
 
 CREATE VIEW user_profiles AS
 SELECT u.user_id AS id, u.email, u.name, u.surname, u.middle_name, u.role,
        u.profile_picture, u.birth_date, st.group_id, g.name AS group_name,
        g.study_form, coalesce(g.faculty, t.faculty) AS faculty
 FROM users u
-LEFT JOIN students st ON st.student_id = u.user_id
+LEFT JOIN students st ON st.user_id = u.user_id
 LEFT JOIN groups g ON g.group_id = st.group_id
-LEFT JOIN teachers t ON t.teacher_id = u.user_id;
+LEFT JOIN teachers t ON t.user_id = u.user_id;
 
 CREATE VIEW group_members AS
 SELECT st.group_id, u.user_id AS id, u.name, u.surname, u.middle_name, coalesce(st.is_leader, false) AS is_leader
 FROM students st
-JOIN users u ON u.user_id = st.student_id;
+JOIN users u ON u.user_id = st.user_id;
 
 CREATE VIEW channel_details AS
 SELECT c.channel_id AS id, c.group_id, c.teacher_id, c.title, u.name, u.surname,
@@ -20,7 +22,8 @@ SELECT c.channel_id AS id, c.group_id, c.teacher_id, c.title, u.name, u.surname,
        (SELECT left(m.text, 20) FROM messages m WHERE m.channel_id = c.channel_id
         ORDER BY m.message_id DESC LIMIT 1) AS last_message
 FROM channels c
-JOIN users u ON u.user_id = c.teacher_id
+JOIN teachers t ON t.teacher_id = c.teacher_id
+JOIN users u ON u.user_id = t.user_id
 JOIN subjects s ON s.subject_id = c.subject_id;
 
 CREATE VIEW schedule_details AS
@@ -29,7 +32,8 @@ SELECT se.schedule_entry_id AS id, se.group_id, s.name AS subject, se.start_time
        u.name, u.surname, u.middle_name
 FROM schedule_entries se
 JOIN subjects s ON s.subject_id = se.subject_id
-JOIN users u ON u.user_id = se.teacher_id;
+JOIN teachers t ON t.teacher_id = se.teacher_id
+JOIN users u ON u.user_id = t.user_id;
 
 CREATE VIEW user_chat_topics AS SELECT chat_topic_id, user_id, name FROM chat_topics;
 
@@ -41,7 +45,9 @@ $$;
 
 CREATE FUNCTION average_grade(p_user integer) RETURNS numeric
 LANGUAGE sql STABLE AS $$
-    SELECT round(avg(grade), 2) FROM academic_grades WHERE student_id = p_user;
+    SELECT round(avg(g.grade), 2)
+    FROM academic_grades g JOIN students s ON s.student_id = g.student_id
+    WHERE s.user_id = p_user;
 $$;
 
 CREATE FUNCTION profile(p_user integer)
@@ -59,18 +65,19 @@ $$;
 
 CREATE FUNCTION student_group(p_student integer) RETURNS integer
 LANGUAGE sql STABLE AS $$
-    SELECT group_id FROM students WHERE student_id = p_student;
+    SELECT group_id FROM students WHERE user_id = p_student;
 $$;
 
 CREATE PROCEDURE create_user(
     IN p_email text, IN p_password text, IN p_name text, IN p_surname text,
     IN p_middle_name text, IN p_role text, IN p_birth_date date, IN p_group integer,
-    IN p_start_year integer, IN p_faculty text, INOUT p_id integer
+    IN p_faculty text, INOUT p_id integer
 )
 LANGUAGE plpgsql AS $$
 BEGIN
     INSERT INTO users (email, password, name, surname, middle_name, role, birth_date)
-    VALUES (p_email, p_password, p_name, p_surname, p_middle_name, p_role::user_role, p_birth_date)
+    VALUES (p_email, p_password, coalesce(p_name, ''), coalesce(p_surname, ''),
+            coalesce(p_middle_name, ''), p_role::user_role, p_birth_date)
     ON CONFLICT (email) DO NOTHING
     RETURNING user_id INTO p_id;
     IF p_id IS NULL THEN
@@ -78,10 +85,10 @@ BEGIN
         RETURN;
     END IF;
     IF p_role IN ('STUDENT', 'STUDENT_LEADER') THEN
-        INSERT INTO students (student_id, group_id, start_year, is_leader)
-        VALUES (p_id, p_group, p_start_year, p_role = 'STUDENT_LEADER');
+        INSERT INTO students (user_id, group_id, is_leader)
+        VALUES (p_id, p_group, p_role = 'STUDENT_LEADER');
     ELSIF p_role = 'TEACHER' THEN
-        INSERT INTO teachers (teacher_id, faculty) VALUES (p_id, p_faculty);
+        INSERT INTO teachers (user_id, faculty) VALUES (p_id, coalesce(p_faculty, ''));
     END IF;
 END;
 $$;
@@ -133,7 +140,8 @@ $$;
 CREATE FUNCTION create_note(p_user integer, p_title text, p_text text, p_emoji text, p_lesson integer) RETURNS integer
 LANGUAGE sql AS $$
     INSERT INTO notes (user_id, title, text, emoji, lesson_id)
-    VALUES (p_user, p_title, p_text, p_emoji, p_lesson) RETURNING note_id;
+    VALUES (p_user, coalesce(p_title, ''), coalesce(p_text, ''), coalesce(p_emoji, ''), p_lesson)
+    RETURNING note_id;
 $$;
 
 CREATE FUNCTION create_note_topic(p_user integer, p_title text) RETURNS integer LANGUAGE sql AS $$
@@ -184,7 +192,8 @@ $$;
 CREATE FUNCTION create_note_block(p_user integer, p_note integer, p_position integer, p_title text, p_text text, p_emoji text)
 RETURNS integer LANGUAGE sql AS $$
     INSERT INTO note_blocks (note_id, position, title, text, emoji)
-    SELECT note_id, p_position, p_title, p_text, p_emoji FROM notes WHERE note_id = p_note AND user_id = p_user
+    SELECT note_id, p_position, p_title, p_text, coalesce(p_emoji, '')
+    FROM notes WHERE note_id = p_note AND user_id = p_user
     RETURNING note_block_id;
 $$;
 
@@ -207,9 +216,11 @@ $$;
 CREATE FUNCTION visible_channel(p_user integer, p_teacher integer, p_group integer) RETURNS boolean
 LANGUAGE sql STABLE AS $$
     SELECT EXISTS (
-        SELECT 1 FROM users u LEFT JOIN students s ON s.student_id = u.user_id
+        SELECT 1 FROM users u
+        LEFT JOIN students s ON s.user_id = u.user_id
+        LEFT JOIN teachers t ON t.user_id = u.user_id AND t.teacher_id = p_teacher
         WHERE u.user_id = p_user AND (u.role = 'ADMIN' OR
-              (u.role = 'TEACHER' AND u.user_id = p_teacher) OR
+              (u.role = 'TEACHER' AND t.teacher_id IS NOT NULL) OR
               (u.role IN ('STUDENT', 'STUDENT_LEADER') AND s.group_id = p_group))
     );
 $$;
@@ -233,7 +244,7 @@ $$;
 CREATE FUNCTION create_channel(p_user integer, p_group integer, p_subject integer, p_title text)
 RETURNS integer LANGUAGE sql AS $$
     INSERT INTO channels (teacher_id, group_id, subject_id, title)
-    SELECT t.teacher_id, p_group, p_subject, p_title FROM teachers t JOIN users u ON u.user_id = t.teacher_id
+    SELECT t.teacher_id, p_group, p_subject, p_title FROM teachers t JOIN users u ON u.user_id = t.user_id
     WHERE u.user_id = p_user AND u.role = 'TEACHER' RETURNING channel_id;
 $$;
 
@@ -245,9 +256,10 @@ BEGIN
     INSERT INTO messages (channel_id, sender_id, priority, text, sent_time)
     SELECT c.channel_id, u.user_id, p_priority::priority, p_text, current_timestamp
     FROM channels c JOIN users u ON u.user_id = p_user
-    LEFT JOIN students s ON s.student_id = u.user_id
+    LEFT JOIN students s ON s.user_id = u.user_id
+    LEFT JOIN teachers t ON t.user_id = u.user_id AND t.teacher_id = c.teacher_id
     WHERE c.channel_id = p_channel AND (
-        (u.role = 'TEACHER' AND c.teacher_id = u.user_id)
+        (u.role = 'TEACHER' AND t.teacher_id IS NOT NULL)
         OR (u.role IN ('STUDENT', 'STUDENT_LEADER') AND s.is_leader AND s.group_id = c.group_id)
     ) RETURNING message_id INTO new_id;
     RETURN new_id;
@@ -440,11 +452,11 @@ BEGIN
     WHERE user_id = OLD.id;
 
     IF OLD.role IN ('STUDENT', 'STUDENT_LEADER') AND NEW.group_id IS DISTINCT FROM OLD.group_id THEN
-        UPDATE students SET group_id = NEW.group_id WHERE student_id = OLD.id;
+        UPDATE students SET group_id = NEW.group_id WHERE user_id = OLD.id;
     END IF;
 
     IF OLD.role = 'TEACHER' AND NEW.faculty IS DISTINCT FROM OLD.faculty THEN
-        UPDATE teachers SET faculty = NEW.faculty WHERE teacher_id = OLD.id;
+        UPDATE teachers SET faculty = NEW.faculty WHERE user_id = OLD.id;
     END IF;
 
     RETURN NEW;

@@ -34,9 +34,9 @@ public class UserRepository {
 
     public int createUser(CreateUserDto user) {
         String encodedPassword = passwordEncoder.encode(user.password());
-        return jdbcClient.sql("call create_user(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, null)")
+        return jdbcClient.sql("call create_user(?, ?, ?, ?, ?, ?, ?, ?, ?, null)")
                 .params(user.email(), encodedPassword, user.name(), user.surname(), user.middleName(),
-                        user.role().name(), user.birthDate(), user.groupId(), user.startYear(), user.faculty())
+                        user.role().name(), user.birthDate(), user.groupId(), user.faculty())
                 .query(Integer.class).single();
     }
 

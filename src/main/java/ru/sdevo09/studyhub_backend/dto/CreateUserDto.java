@@ -15,7 +15,6 @@ public record CreateUserDto(@Email @NotBlank @Size(max = 100) String email,
                             @Size(max = 50) String surname,
                             @Size(max = 50) String middleName,
                             @NotNull User.Role role,
-                            LocalDate birthDate,
+                            @NotNull LocalDate birthDate,
                             @Positive Integer groupId,
-                            Integer startYear,
                             @Size(max = 50) String faculty) {}

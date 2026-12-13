@@ -139,23 +139,23 @@ values (default, 'admin@gmail.com',
 (default, 'teacher@gmail.com',
 '$argon2id$v=19$m=16384,t=2,p=1$bkxndU5tZUYwMEZ0dHBYag$MjBn4tch+plpcJ8hZMzyyaJ0Nr3jgJwgodJL26VmQjU',
 'Рауль', 'Менендез', 'Владимирович', 'TEACHER', null, '2000-01-01');
-insert into subjects values (default, 'Атмосферная физика');
-insert into subjects values (default, 'Основы первого канала');
-insert into subjects values (default, 'Математика');
-insert into groups values (default, 'БПО09и-24-01', 'IT-институт', 'Информатика и вычислительная техника', 'очная');
-insert into groups values (default, 'БПО09-24-02', 'IT-институт', 'Информатика и вычислительная техника', 'очная');
-insert into students values (2, 1, false, 2024);
-insert into teachers values (3, 'IT-институт');
+insert into subjects (name, semester) values
+('Атмосферная физика', 1), ('Основы первого канала', 1), ('Математика', 1);
+insert into groups (name, faculty, program, study_form, start_year) values
+('БПО09и-24-01', 'IT-институт', 'Информатика и вычислительная техника', 'очная', 2024),
+('БПО09-24-02', 'IT-институт', 'Информатика и вычислительная техника', 'очная', 2024);
+insert into students (user_id, group_id, is_leader) values (2, 1, false);
+insert into teachers (user_id, faculty) values (3, 'IT-институт');
 insert into schedule_entries values
-(default, 1, 1, 3, '10:20', '12:05',
+(default, 1, 1, 1, '10:20', '12:05',
 'LESSON', '1-350', null, '2026-12-04'),
-(default, 1, 2, 3, '12:15', '13:50',
+(default, 1, 2, 1, '12:15', '13:50',
 'LESSON', '1-350', null, '2026-12-04'),
-(default, 1, 3, 3, '14:35', '16:10',
+(default, 1, 3, 1, '14:35', '16:10',
 'LESSON', '1-350', null, '2026-12-04'),
-(default, 1, 1, 3, '10:20', '12:05',
+(default, 1, 1, 1, '10:20', '12:05',
 'LESSON', '1-350', null, '2026-12-05'),
-(default, 1, 2, 3, '12:15', '13:50',
+(default, 1, 2, 1, '12:15', '13:50',
 'LESSON', '1-350', null, '2026-12-15');
 insert into note_topics values (default, 2, 'Важно!!!'), (default, 2, 'неважно');
 
@@ -163,8 +163,8 @@ insert into notes values
 (default, 2, null, null,'Адресация подсетей','Для сети на 28 рабочих мест проверить маску /27.','🌐', now(), false, false),
 (default, 2, null, null, 'Вопрос на семинар','Чем отличается внешний ключ от ограничения UNIQUE?', '🌐', now(), false, false),
 (default, 2, null, null,'Адресация подсетей','Для сети на 28 рабочих мест проверить маску /27.','🌐', now(), false, false);
-insert into channels values (default, 3, 1, 1, 'первый канал');
+insert into channels values (default, 1, 1, 1, 'первый канал');
 insert into messages values (default, 1, 'LOW', 'всем привет', '2026-12-01 16:15:00.508294+05', 3);
 insert into messages values (default, 1, 'MEDIUM', 'всем пока', '2026-12-01 16:15:00.508294+05', 3);
-insert into channels values (default, 3, 1, 1, 'второй канал');
+insert into channels values (default, 1, 1, 1, 'второй канал');
 commit;
